@@ -1,3 +1,5 @@
+export type JobsSort = "publish_at" | "added_at";
+
 export type PublicJobDto = {
   id: string;
   source_url: string | null;
@@ -5,16 +7,30 @@ export type PublicJobDto = {
   company: string | null;
   location: string | null;
   publish_at: string | null;
+  /** First catalogue insert (items.created_at). */
+  added_at?: string | null;
   description_md: string | null;
   external_id: string | null;
   deadline: string | null;
 };
 
+/** Alert filters stored per activated phone (tags OR-ed, all optional). */
+export type AlertFiltersDto = {
+  keywords: string[];
+  experience_min: number | null;
+  experience_max: number | null;
+  sector_ids: string[];
+  subsector_ids: string[];
+};
+
 export type ListJobsInput = {
   q?: string | null;
+  /** Several terms OR-ed together (sent as repeated `q`). Takes precedence over `q`. */
+  terms?: string[] | null;
   company?: string | null;
   location?: string | null;
   publishAfter?: string | null;
+  sort?: JobsSort | null;
   limit?: number;
   offset?: number;
 };
@@ -29,6 +45,7 @@ export type JobListFilters = {
   company: string;
   location: string;
   publishAfter: string;
+  sort: JobsSort;
   limit: number;
   offset: number;
 };

@@ -1,0 +1,3255 @@
+{
+  "version": "0.2",
+  "locale": "fr-AF-ouest",
+  "scope": [
+    "sante",
+    "informatique",
+    "genie_civil_hydraulique_topographie",
+    "finance",
+    "administration_gestion",
+    "commerce_vente_marketing",
+    "ressources_humaines",
+    "juridique",
+    "education_formation",
+    "logistique_transport_achats",
+    "hotellerie_restauration_tourisme",
+    "agriculture_elevage_peche",
+    "environnement_developpement_durable",
+    "industrie_production_maintenance",
+    "energie_mines_hydrocarbures",
+    "automobile_ferroviaire",
+    "aeronautique_aviation",
+    "communication_medias",
+    "art_culture_patrimoine",
+    "mode_beaute_habillement",
+    "immobilier",
+    "projets_developpement_humanitaire",
+    "securite_defense_services",
+    "sport_animation_loisirs",
+    "conseil_services_professionnels",
+    "biologie_chimie_labo",
+    "artisanat_metiers_manuels",
+    "religion_cultes_vie_associative"
+  ],
+  "notes": {
+    "purpose": "Taxonomie de travail pour alertes DEBO + tagging offres (payload.tags / filtres utilisateurs). Les 4 premières catégories étaient des exemples ; v0.2 couvre les familles usuelles du marché du travail.",
+    "sources_summary": "Familles Cappr Africa FM01–FM16 ; SENORIENTATION (SN) ; secteurs EmploiSenegal / EmploiMali / Emploi.ci ; nomenclatures UEMOA / Guinée / Cameroun ; référentiels orientation (MétierScope / familles FR pour exhaustivité).",
+    "africa_naming": [
+      "Santé: « Infirmier d'État », « attaché / assistant de santé », « agent itinérant de santé », « sage-femme d'État », « praticien de médecine traditionnelle » sont courants (nomenclatures nationales).",
+      "Informatique: souvent regroupé « Informatique, numérique et télécoms » / TIC ; titres « informaticien », « informatique de gestion », « P&T / télécoms », « SSII ».",
+      "Génie civil: « génie rural », « équipement rural et hydraulique », « ponts et chaussées », « géomètre / technicien géomètre / opérateur topographe », « VRD », « BTP / BTP Construction ».",
+      "Finance: « Banque Assurance Finances », microfinance, caisses de retraite ; « cadre comptable », « aide-comptable », « analyste crédits » (très demandé en CI/SN/BF).",
+      "Commerce/vente domine souvent les volumes d'offres en CI/SN/BF (Cappr).",
+      "Microfinance, mobile money, ONG/projets bailleurs, génie rural et agents de santé communautaires sont des niches très présentes en Afrique de l'Ouest.",
+      "Administration publique, collectivités et projets de développement sont des employeurs structurants hors secteur privé classique."
+    ]
+  },
+  "categories": [
+    {
+      "id": "sante",
+      "label": "Santé",
+      "aliases": [
+        "Santé et action sociale",
+        "Santé et bien-être",
+        "Santé / paramédical",
+        "Médical",
+        "FM08 Santé et action sociale"
+      ],
+      "subcategories": [
+        {
+          "id": "sante_medecine_generale",
+          "label": "Médecine générale",
+          "aliases": [
+            "Médecin généraliste",
+            "Omnipraticien"
+          ],
+          "common_titles": [
+            "Médecin généraliste",
+            "Médecin de famille",
+            "Médecin de campagne / de district",
+            "Praticien hospitalier (généraliste)"
+          ]
+        },
+        {
+          "id": "sante_medecine_specialisee",
+          "label": "Médecine spécialisée",
+          "aliases": [
+            "Médecin spécialiste",
+            "Spécialités médicales"
+          ],
+          "common_titles": [
+            "Chirurgien",
+            "Gynécologue-obstétricien",
+            "Pédiatre",
+            "Ophtalmologue",
+            "ORL",
+            "Cardiologue",
+            "Dermatologue",
+            "Neurologue",
+            "Psychiatre",
+            "Anesthésiste-réanimateur",
+            "Radiologue",
+            "Médecin du travail",
+            "Médecin urgentiste",
+            "Orthopédiste / traumatologue",
+            "Infectiologue",
+            "Médecin de santé publique"
+          ]
+        },
+        {
+          "id": "sante_chirurgie_bloc",
+          "label": "Chirurgie et bloc opératoire",
+          "aliases": [
+            "Bloc opératoire",
+            "Chirurgie"
+          ],
+          "common_titles": [
+            "Infirmier de bloc opératoire",
+            "Instrumentiste",
+            "Aide-opératoire",
+            "Technicien de salle d'opération"
+          ]
+        },
+        {
+          "id": "sante_infirmier",
+          "label": "Soins infirmiers",
+          "aliases": [
+            "Infirmier",
+            "Infirmier d'État",
+            "IDE"
+          ],
+          "common_titles": [
+            "Infirmier d'État",
+            "Infirmier diplômé d'État (IDE)",
+            "Infirmier breveté / spécialisé",
+            "Infirmier polyvalent",
+            "Infirmier anesthésiste",
+            "Infirmier en santé communautaire",
+            "Cadre infirmier / surveillant de soins",
+            "Aide-infirmier"
+          ]
+        },
+        {
+          "id": "sante_sage_femme",
+          "label": "Sage-femme et périnatalité",
+          "aliases": [
+            "Obstétrique",
+            "Maïeutique"
+          ],
+          "common_titles": [
+            "Sage-femme d'État",
+            "Sage-femme",
+            "Assistante sage-femme",
+            "Matrone (structures périphériques)"
+          ]
+        },
+        {
+          "id": "sante_aide_soignant",
+          "label": "Aide-soignant et agents de soins",
+          "aliases": [
+            "Aide-soignant",
+            "ASC",
+            "Agent de santé"
+          ],
+          "common_titles": [
+            "Aide-soignant",
+            "Agent itinérant de santé",
+            "Agent de santé communautaire (ASC)",
+            "Distributeur de comprimés / agent de distribution",
+            "Garçon / fille de salle",
+            "Brancardier",
+            "Auxiliaire de soins"
+          ]
+        },
+        {
+          "id": "sante_pharmacie",
+          "label": "Pharmacie",
+          "aliases": [
+            "Officine",
+            "Industrie pharmaceutique"
+          ],
+          "common_titles": [
+            "Pharmacien",
+            "Pharmacien d'officine",
+            "Pharmacien hospitalier",
+            "Assistant pharmacien",
+            "Préparateur en pharmacie",
+            "Visiteur médical / délégué pharmaceutique",
+            "Pharmacologue"
+          ]
+        },
+        {
+          "id": "sante_laboratoire",
+          "label": "Laboratoire d'analyses médicales",
+          "aliases": [
+            "Biologie médicale",
+            "Analyses médicales"
+          ],
+          "common_titles": [
+            "Technicien supérieur de laboratoire d'analyses médicales",
+            "Technicien de laboratoire",
+            "Biologiste médical",
+            "Inspecteur d'analyse de laboratoire",
+            "Aide de laboratoire"
+          ]
+        },
+        {
+          "id": "sante_imagerie",
+          "label": "Imagerie médicale",
+          "aliases": [
+            "Radiologie",
+            "Imagerie"
+          ],
+          "common_titles": [
+            "Manipulateur en radiologie",
+            "Technicien en imagerie médicale",
+            "Échographiste",
+            "Technicien en radiodiagnostic"
+          ]
+        },
+        {
+          "id": "sante_dentaire",
+          "label": "Dentaire et santé bucco-dentaire",
+          "aliases": [
+            "Odontologie",
+            "Cabinet dentaire"
+          ],
+          "common_titles": [
+            "Chirurgien-dentiste",
+            "Assistant dentaire",
+            "Prothésiste dentaire",
+            "Hygiéniste bucco-dentaire"
+          ]
+        },
+        {
+          "id": "sante_optique",
+          "label": "Optique et santé visuelle",
+          "aliases": [
+            "Opticien",
+            "Ophtalmologie paramédicale"
+          ],
+          "common_titles": [
+            "Opticien",
+            "Opticien-lunetier",
+            "Orthoptiste",
+            "Optométriste"
+          ]
+        },
+        {
+          "id": "sante_kine_reeducation",
+          "label": "Kinésithérapie et rééducation",
+          "aliases": [
+            "Rééducation",
+            "Physiothérapie"
+          ],
+          "common_titles": [
+            "Kinésithérapeute",
+            "Physiothérapeute",
+            "Ergothérapeute",
+            "Orthophoniste",
+            "Psychomotricien"
+          ]
+        },
+        {
+          "id": "sante_psychiatrie_sante_mentale",
+          "label": "Santé mentale",
+          "aliases": [
+            "Psychiatrie",
+            "Psychologie clinique"
+          ],
+          "common_titles": [
+            "Psychologue clinicien",
+            "Psychothérapeute",
+            "Infirmier en psychiatrie",
+            "Conseiller en santé mentale"
+          ]
+        },
+        {
+          "id": "sante_publique_epidemio",
+          "label": "Santé publique et épidémiologie",
+          "aliases": [
+            "Santé communautaire",
+            "Épidémiologie"
+          ],
+          "common_titles": [
+            "Médecin de santé publique",
+            "Épidémiologiste",
+            "Chargé de programmes santé (ONG / projets)",
+            "Superviseur vaccination / PEI",
+            "Chargé de surveillance épidémiologique",
+            "Nutritionniste / diététicien (programmes)"
+          ]
+        },
+        {
+          "id": "sante_hygiene_qhse_sanitaire",
+          "label": "Hygiène, assainissement et ingénierie sanitaire",
+          "aliases": [
+            "Hygiène hospitalière",
+            "Ingénieur sanitaire"
+          ],
+          "common_titles": [
+            "Ingénieur sanitaire",
+            "Technicien d'hygiène hospitalière",
+            "Agent d'hygiène et d'assainissement",
+            "Responsable WASH (projets)",
+            "Contrôleur sanitaire"
+          ]
+        },
+        {
+          "id": "sante_biomedical",
+          "label": "Biomédical et maintenance hospitalière",
+          "aliases": [
+            "Génie biomédical",
+            "Équipements médicaux"
+          ],
+          "common_titles": [
+            "Ingénieur biomédical",
+            "Technicien biomédical",
+            "Technicien de maintenance d'équipements médicaux"
+          ]
+        },
+        {
+          "id": "sante_urgence_samu",
+          "label": "Urgences et secours",
+          "aliases": [
+            "SAMU",
+            "Ambulancier",
+            "Secourisme"
+          ],
+          "common_titles": [
+            "Ambulancier",
+            "Secouriste",
+            "Infirmier SMUR / urgences",
+            "Régulateur d'appels d'urgence"
+          ]
+        },
+        {
+          "id": "sante_veterinaire",
+          "label": "Santé animale / vétérinaire",
+          "aliases": [
+            "Vétérinaire",
+            "Santé animale"
+          ],
+          "common_titles": [
+            "Vétérinaire",
+            "Infirmier vétérinaire",
+            "Technicien en santé animale",
+            "Assistant vétérinaire"
+          ]
+        },
+        {
+          "id": "sante_medecine_traditionnelle",
+          "label": "Médecine traditionnelle",
+          "aliases": [
+            "Médecine traditionnelle et guérisseurs"
+          ],
+          "common_titles": [
+            "Praticien de médecine traditionnelle",
+            "Herboriste / phytothérapeute traditionnel"
+          ]
+        },
+        {
+          "id": "sante_action_sociale",
+          "label": "Action sociale et médico-sociale",
+          "aliases": [
+            "Travail social",
+            "Médico-social"
+          ],
+          "common_titles": [
+            "Assistant social",
+            "Éducateur spécialisé",
+            "Conseiller en économie sociale et familiale",
+            "Chargé d'insertion / accompagnement social",
+            "Animateur de santé communautaire"
+          ]
+        },
+        {
+          "id": "sante_admin_hopital",
+          "label": "Administration hospitalière et gestion de soins",
+          "aliases": [
+            "Gestion hospitalière",
+            "Direction des soins"
+          ],
+          "common_titles": [
+            "Directeur d'hôpital / de clinique",
+            "Administrateur de santé",
+            "Gestionnaire de structure sanitaire",
+            "Responsable admissions / facturation soins",
+            "Archiviste médical / TIM"
+          ]
+        },
+        {
+          "id": "sante_bien_etre",
+          "label": "Bien-être, esthétique santé et soins corporels",
+          "aliases": [
+            "Bien-être",
+            "Beauté / soins corporels"
+          ],
+          "common_titles": [
+            "Esthéticien(ne)",
+            "Spa therapist",
+            "Naturopathe",
+            "Coach bien-être / nutrition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "informatique",
+      "label": "Informatique",
+      "aliases": [
+        "Informatique, numérique et télécoms",
+        "TIC",
+        "Numérique",
+        "Informatique, SSII, Internet",
+        "IT / Digital",
+        "FM04 Informatique, numérique et télécoms"
+      ],
+      "subcategories": [
+        {
+          "id": "it_dev_web",
+          "label": "Développement web",
+          "aliases": [
+            "Web",
+            "Full-stack web"
+          ],
+          "common_titles": [
+            "Développeur web",
+            "Développeur front-end",
+            "Développeur back-end",
+            "Développeur full-stack",
+            "Développeur Angular / React / Vue",
+            "Intégrateur web"
+          ]
+        },
+        {
+          "id": "it_dev_mobile",
+          "label": "Développement mobile",
+          "aliases": [
+            "Apps mobiles",
+            "Android / iOS"
+          ],
+          "common_titles": [
+            "Développeur mobile",
+            "Développeur Android",
+            "Développeur iOS",
+            "Développeur Flutter / React Native"
+          ]
+        },
+        {
+          "id": "it_dev_logiciel",
+          "label": "Développement logiciel / ingénierie logicielle",
+          "aliases": [
+            "Software engineering",
+            "Ingénierie logicielle"
+          ],
+          "common_titles": [
+            "Ingénieur logiciel",
+            "Développeur Java / .NET / Python",
+            "Ingénieur d'études et développement",
+            "Programmeur analyste"
+          ]
+        },
+        {
+          "id": "it_informatique_gestion",
+          "label": "Informatique de gestion",
+          "aliases": [
+            "SI métier",
+            "Progiciels de gestion"
+          ],
+          "common_titles": [
+            "Informaticien de gestion",
+            "Analyste programmeur de gestion",
+            "Consultant ERP / SAP / Odoo",
+            "Administrateur applicatif métier"
+          ]
+        },
+        {
+          "id": "it_data_bi",
+          "label": "Data, BI et analytique",
+          "aliases": [
+            "Business Intelligence",
+            "Data"
+          ],
+          "common_titles": [
+            "Data analyst",
+            "Business Intelligence / BI developer",
+            "Data engineer",
+            "Data scientist",
+            "Statisticien / informatique décisionnelle",
+            "Analyste décisionnel"
+          ]
+        },
+        {
+          "id": "it_ia_ml",
+          "label": "Intelligence artificielle et machine learning",
+          "aliases": [
+            "IA",
+            "ML",
+            "Data science avancée"
+          ],
+          "common_titles": [
+            "Ingénieur IA / ML",
+            "Machine learning engineer",
+            "NLP engineer",
+            "Prompt / LLM engineer (émergent)"
+          ]
+        },
+        {
+          "id": "it_bases_donnees",
+          "label": "Bases de données",
+          "aliases": [
+            "DBA",
+            "Database"
+          ],
+          "common_titles": [
+            "Administrateur de bases de données (DBA)",
+            "Développeur SQL / PL-SQL",
+            "Architecte de données"
+          ]
+        },
+        {
+          "id": "it_systemes_reseaux",
+          "label": "Systèmes et réseaux",
+          "aliases": [
+            "Admin sys",
+            "Infrastructure",
+            "Réseaux informatiques"
+          ],
+          "common_titles": [
+            "Administrateur systèmes",
+            "Administrateur réseaux",
+            "Ingénieur systèmes et réseaux",
+            "Technicien réseaux",
+            "Administrateur Active Directory / Windows Server",
+            "Ingénieur virtualisation / VMware"
+          ]
+        },
+        {
+          "id": "it_cloud_devops",
+          "label": "Cloud et DevOps",
+          "aliases": [
+            "Cloud",
+            "SRE",
+            "DevOps"
+          ],
+          "common_titles": [
+            "Ingénieur DevOps",
+            "Cloud engineer (AWS / Azure / GCP)",
+            "Site Reliability Engineer",
+            "Ingénieur CI/CD / plateforme"
+          ]
+        },
+        {
+          "id": "it_cybersecurite",
+          "label": "Cybersécurité",
+          "aliases": [
+            "Sécurité informatique",
+            "SSI"
+          ],
+          "common_titles": [
+            "Analyste cybersécurité",
+            "Ingénieur sécurité SI",
+            "Pentester / ethical hacker",
+            "RSS / RSSI (adjoint)",
+            "Administrateur sécurité / SOC analyst"
+          ]
+        },
+        {
+          "id": "it_telecoms",
+          "label": "Télécommunications",
+          "aliases": [
+            "Télécoms",
+            "P&T",
+            "Réseaux télécoms"
+          ],
+          "common_titles": [
+            "Ingénieur des télécommunications",
+            "Technicien supérieur / télécommunication",
+            "Technicien télécoms",
+            "Ingénieur radio / transmission",
+            "Cadre P&T / administrateur des P&T",
+            "Superviseur réseau opérateur mobile"
+          ]
+        },
+        {
+          "id": "it_support_helpdesk",
+          "label": "Support utilisateur et helpdesk",
+          "aliases": [
+            "Support IT",
+            "Hotline technique"
+          ],
+          "common_titles": [
+            "Technicien support informatique",
+            "Helpdesk / assistance utilisateurs",
+            "Assistant informatique",
+            "Technicien micro / maintenance PC",
+            "Technicien de proximité"
+          ]
+        },
+        {
+          "id": "it_maintenance_materiel",
+          "label": "Maintenance hardware et périphériques",
+          "aliases": [
+            "Maintenance informatique",
+            "Hardware"
+          ],
+          "common_titles": [
+            "Technicien de maintenance informatique",
+            "Technicien hardware",
+            "Installateur caméras / vidéosurveillance (lié IT)",
+            "Technicien imprimantes / photocopieurs"
+          ]
+        },
+        {
+          "id": "it_ux_ui_design",
+          "label": "UX / UI et design produit digital",
+          "aliases": [
+            "UI/UX",
+            "Product design"
+          ],
+          "common_titles": [
+            "UI/UX designer",
+            "Product designer",
+            "Graphiste digital / webdesigner",
+            "Designer d'interfaces"
+          ]
+        },
+        {
+          "id": "it_product_projet",
+          "label": "Product management et gestion de projet IT",
+          "aliases": [
+            "Product",
+            "Chef de projet digital"
+          ],
+          "common_titles": [
+            "Product owner / product manager",
+            "Chef de projet IT / digital",
+            "Scrum master",
+            "Chef de projet SI",
+            "Delivery manager"
+          ]
+        },
+        {
+          "id": "it_architecture_si",
+          "label": "Architecture SI et urbanisation",
+          "aliases": [
+            "Architecte SI",
+            "Enterprise architecture"
+          ],
+          "common_titles": [
+            "Architecte SI",
+            "Architecte applicatif",
+            "Urbaniste SI",
+            "Solution architect"
+          ]
+        },
+        {
+          "id": "it_qa_test",
+          "label": "Qualité logicielle et tests",
+          "aliases": [
+            "QA",
+            "Testing"
+          ],
+          "common_titles": [
+            "Testeur logiciel / QA analyst",
+            "Automaticien de tests",
+            "Ingénieur qualité logicielle"
+          ]
+        },
+        {
+          "id": "it_erp_crm",
+          "label": "ERP, CRM et intégration",
+          "aliases": [
+            "Progiciels",
+            "Intégration"
+          ],
+          "common_titles": [
+            "Consultant CRM (Salesforce, HubSpot…)",
+            "Intégrateur d'applications",
+            "Analyste fonctionnel SI",
+            "Consultant middleware / API"
+          ]
+        },
+        {
+          "id": "it_gis_geomatique",
+          "label": "SIG / géomatique (volet IT)",
+          "aliases": [
+            "SIG",
+            "GIS",
+            "Géomatique numérique"
+          ],
+          "common_titles": [
+            "Développeur SIG",
+            "Administrateur SIG",
+            "Spécialiste systèmes d'information géographique"
+          ]
+        },
+        {
+          "id": "it_electronique_embarque",
+          "label": "Électronique, embarqué et IoT",
+          "aliases": [
+            "Embarqué",
+            "IoT",
+            "Informatique industrielle"
+          ],
+          "common_titles": [
+            "Ingénieur électronique / embarqué",
+            "Développeur IoT",
+            "Technicien en électronique",
+            "Génie électrique et informatique industrielle"
+          ]
+        },
+        {
+          "id": "it_call_center_digital",
+          "label": "Centres d'appels et services numériques",
+          "aliases": [
+            "Call center",
+            "BPO digital"
+          ],
+          "common_titles": [
+            "Téléconseiller / téléopérateur",
+            "Superviseur centre d'appels",
+            "Agent de chat / support digital"
+          ]
+        },
+        {
+          "id": "it_enseignement_formation",
+          "label": "Formation et pédagogie numérique",
+          "aliases": [
+            "Formateur IT",
+            "Digital learning"
+          ],
+          "common_titles": [
+            "Formateur informatique",
+            "Formateur réseaux / cybersécurité",
+            "Concepteur e-learning / digital learning"
+          ]
+        },
+        {
+          "id": "it_ssii_conseil",
+          "label": "SSII / ESN et conseil IT",
+          "aliases": [
+            "ESN",
+            "SSII",
+            "Consulting IT"
+          ],
+          "common_titles": [
+            "Consultant IT",
+            "Ingénieur d'affaires IT",
+            "Business analyst IT",
+            "Avant-vente technique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "genie_civil_hydraulique_topographie",
+      "label": "Génie civil, hydraulique et topographie",
+      "aliases": [
+        "Génie civil",
+        "BTP",
+        "BTP Construction",
+        "Ingénierie, BTP et mines (partie GC)",
+        "Travaux publics",
+        "Équipement / génie rural",
+        "FM05 Ingénierie, BTP (sous-ensemble)"
+      ],
+      "subcategories": [
+        {
+          "id": "gc_ingenierie_civil",
+          "label": "Ingénierie génie civil",
+          "aliases": [
+            "Ingénieur génie civil",
+            "GC"
+          ],
+          "common_titles": [
+            "Ingénieur génie civil",
+            "Ingénieur des ponts et chaussées",
+            "Ingénieur structures / béton armé",
+            "Ingénieur études de prix / métreur ingénieur",
+            "Chargé d'études génie civil"
+          ]
+        },
+        {
+          "id": "gc_genie_rural",
+          "label": "Génie rural et équipement rural",
+          "aliases": [
+            "Génie rural",
+            "Équipement rural"
+          ],
+          "common_titles": [
+            "Ingénieur génie rural",
+            "Technicien supérieur génie rural",
+            "Technicien du génie rural",
+            "Opérateur du génie rural",
+            "Cadre supérieur de l'équipement rural",
+            "Ingénieur de l'équipement rural et de l'hydraulique"
+          ]
+        },
+        {
+          "id": "gc_hydraulique",
+          "label": "Hydraulique, eau et assainissement",
+          "aliases": [
+            "Hydraulique",
+            "Eau et assainissement",
+            "Captage traitement distribution d'eau",
+            "WASH"
+          ],
+          "common_titles": [
+            "Ingénieur hydraulique",
+            "Ingénieur eau et assainissement",
+            "Hydrologue / hydrologiste",
+            "Technicien hydraulique",
+            "Technicien AEP / réseaux d'eau",
+            "Responsable assainissement",
+            "Ingénieur irrigation / drainage",
+            "Chargé d'études hydrologie"
+          ]
+        },
+        {
+          "id": "gc_topographie",
+          "label": "Topographie",
+          "aliases": [
+            "Topographe",
+            "Levés topographiques"
+          ],
+          "common_titles": [
+            "Topographe",
+            "Opérateur topographe",
+            "Technicien topographe",
+            "Chef d'équipe topographie",
+            "Topographe chantier / implantation"
+          ]
+        },
+        {
+          "id": "gc_geometre",
+          "label": "Géomètre et foncier",
+          "aliases": [
+            "Géomètre-topographe",
+            "Géomètre expert"
+          ],
+          "common_titles": [
+            "Géomètre",
+            "Géomètre-topographe",
+            "Technicien géomètre",
+            "Géomètre expert (foncier / cadastre)",
+            "Agent du cadastre",
+            "Technicien foncier"
+          ]
+        },
+        {
+          "id": "gc_cartographie_sig",
+          "label": "Cartographie et information géographique",
+          "aliases": [
+            "Cartographe",
+            "SIG terrain"
+          ],
+          "common_titles": [
+            "Cartographe",
+            "Spécialiste d'information géographique",
+            "Technicien cartographe",
+            "Photogrammètre"
+          ]
+        },
+        {
+          "id": "gc_geotechnique",
+          "label": "Géotechnique et sols",
+          "aliases": [
+            "Mécanique des sols",
+            "Géotechnicien"
+          ],
+          "common_titles": [
+            "Géotechnicien",
+            "Ingénieur géotechnique",
+            "Opérateur de laboratoire en mécanique des sols",
+            "Technicien géologue / géotechnique"
+          ]
+        },
+        {
+          "id": "gc_batiment",
+          "label": "Bâtiment et construction",
+          "aliases": [
+            "Bâtiment",
+            "Construction bâtiment"
+          ],
+          "common_titles": [
+            "Conducteur de travaux bâtiment",
+            "Chef de chantier bâtiment",
+            "Suivi de réalisation en bâtiment",
+            "Maçon / maçonnerie",
+            "Coffreur-ferrailleur",
+            "Étancheur",
+            "Charpentier / couverture"
+          ]
+        },
+        {
+          "id": "gc_travaux_publics",
+          "label": "Travaux publics et ouvrages d'art",
+          "aliases": [
+            "TP",
+            "Ouvrages d'art",
+            "Routes"
+          ],
+          "common_titles": [
+            "Conducteur de travaux publics",
+            "Inspecteur des travaux publics",
+            "Chef de chantier TP",
+            "Technicien travaux publics et ouvrages d'art",
+            "Ingénieur routes / chaussées"
+          ]
+        },
+        {
+          "id": "gc_vrd",
+          "label": "VRD (voiries et réseaux divers)",
+          "aliases": [
+            "VRD",
+            "Réseaux urbains"
+          ],
+          "common_titles": [
+            "Technicien VRD",
+            "Conducteur de travaux VRD",
+            "Projeteur VRD",
+            "Responsable réseaux divers"
+          ]
+        },
+        {
+          "id": "gc_architecture_urbanisme",
+          "label": "Architecture et urbanisme",
+          "aliases": [
+            "Architecture",
+            "Urbanisme"
+          ],
+          "common_titles": [
+            "Architecte",
+            "Architecte paysagiste",
+            "Urbaniste",
+            "Ingénieur de la circulation routière",
+            "Technicien en urbanisme",
+            "Dessinateur projeteur en architecture"
+          ]
+        },
+        {
+          "id": "gc_dao_cao_projeteur",
+          "label": "DAO / CAO et dessin de projet",
+          "aliases": [
+            "Dessinateur projeteur",
+            "CAO"
+          ],
+          "common_titles": [
+            "Dessinateur projeteur béton armé",
+            "Dessinateur génie civil",
+            "Projeteur AutoCAD / Revit / Civil 3D",
+            "Maquettiste BTP",
+            "Technicien CAO"
+          ]
+        },
+        {
+          "id": "gc_metreur_etudes_prix",
+          "label": "Métré et études de prix",
+          "aliases": [
+            "Métreur",
+            "Économie de la construction"
+          ],
+          "common_titles": [
+            "Métreur vérificateur",
+            "Métreur tout corps d'état",
+            "Économiste de la construction",
+            "Chargé d'études de prix"
+          ]
+        },
+        {
+          "id": "gc_qhse_btp",
+          "label": "QHSE chantier / BTP",
+          "aliases": [
+            "Sécurité chantier",
+            "QHSE BTP"
+          ],
+          "common_titles": [
+            "Responsable QHSE BTP",
+            "Coordonnateur SPS",
+            "Animateur sécurité chantier",
+            "Contrôleur qualité béton / matériaux"
+          ]
+        },
+        {
+          "id": "gc_fluides_batiment",
+          "label": "Fluides, CVC et installations bâtiment",
+          "aliases": [
+            "CVC",
+            "Sanitaire",
+            "Climatisation"
+          ],
+          "common_titles": [
+            "Technicien installation sanitaire et gaz",
+            "Technicien chauffage / climatisation",
+            "Ingénieur fluides / CVC",
+            "Frigoriste bâtiment"
+          ]
+        },
+        {
+          "id": "gc_electricite_btp",
+          "label": "Électricité bâtiment et courants faibles",
+          "aliases": [
+            "Électricité BTP",
+            "Courants faibles"
+          ],
+          "common_titles": [
+            "Électricien bâtiment",
+            "Technicien courants faibles",
+            "Ingénieur électricien (chantier)",
+            "Responsable installations électriques"
+          ]
+        },
+        {
+          "id": "gc_materiaux_beton",
+          "label": "Matériaux, béton et laboratoires chantier",
+          "aliases": [
+            "Béton",
+            "Contrôle matériaux"
+          ],
+          "common_titles": [
+            "Technicien béton",
+            "Laborantin matériaux de construction",
+            "Responsable centrale à béton"
+          ]
+        },
+        {
+          "id": "gc_mines_carrieres_liees",
+          "label": "Mines, carrières et géologie (lié GC)",
+          "aliases": [
+            "Mines",
+            "Géologie appliquée"
+          ],
+          "common_titles": [
+            "Ingénieur des mines",
+            "Ingénieur géologue",
+            "Technicien géologue",
+            "Topographe minier"
+          ]
+        },
+        {
+          "id": "gc_environnement_amenagement",
+          "label": "Aménagement et environnement de chantier",
+          "aliases": [
+            "Aménagement",
+            "Impact environnemental"
+          ],
+          "common_titles": [
+            "Ingénieur environnement BTP",
+            "Chargé d'études d'impact",
+            "Technicien assainissement urbain"
+          ]
+        },
+        {
+          "id": "gc_direction_travaux",
+          "label": "Direction et management de travaux",
+          "aliases": [
+            "Direction de travaux",
+            "OPC"
+          ],
+          "common_titles": [
+            "Directeur de travaux",
+            "Conducteur de travaux",
+            "OPC / planificateur chantier",
+            "Responsable d'affaires BTP"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "label": "Finance",
+      "aliases": [
+        "Banque, assurance, finances",
+        "Banque Assurance Finances",
+        "Finance, comptabilité, banque et audit",
+        "Économie, finances, banque et assurance",
+        "FM02 Finance, comptabilité, banque et audit"
+      ],
+      "subcategories": [
+        {
+          "id": "fin_banque_retail",
+          "label": "Banque de détail / réseau",
+          "aliases": [
+            "Banque",
+            "Agence bancaire"
+          ],
+          "common_titles": [
+            "Chargé de clientèle particuliers",
+            "Conseiller clientèle banque",
+            "Guichetier / caissier banque",
+            "Responsable d'agence bancaire",
+            "Cadre supérieur de banque",
+            "Animateur commercial bancaire"
+          ]
+        },
+        {
+          "id": "fin_banque_entreprise",
+          "label": "Banque entreprises / crédits",
+          "aliases": [
+            "Crédit",
+            "Corporate banking"
+          ],
+          "common_titles": [
+            "Analyste crédits",
+            "Chargé d'affaires entreprises",
+            "Gestionnaire de portefeuille PME",
+            "Analyste risque de crédit",
+            "Responsable engagement"
+          ]
+        },
+        {
+          "id": "fin_microfinance",
+          "label": "Microfinance et inclusion financière",
+          "aliases": [
+            "IMF",
+            "Microcrédit",
+            "École supérieure de microfinances"
+          ],
+          "common_titles": [
+            "Agent de crédit microfinance",
+            "Chargé de clientèle IMF",
+            "Superviseur réseau microfinance",
+            "Analyste portefeuille microcrédit",
+            "Responsable d'agence IMF"
+          ]
+        },
+        {
+          "id": "fin_assurance",
+          "label": "Assurance",
+          "aliases": [
+            "Assurance",
+            "Assurance vie",
+            "Banque assurance"
+          ],
+          "common_titles": [
+            "Conseiller en assurance",
+            "Gestionnaire de sinistres",
+            "Souscripteur",
+            "Inspecteur d'assurance",
+            "Agent général / courtier",
+            "Chargé de production assurance vie"
+          ]
+        },
+        {
+          "id": "fin_actuariat",
+          "label": "Actuariat",
+          "aliases": [
+            "Actuaire",
+            "Actuariat"
+          ],
+          "common_titles": [
+            "Actuaire",
+            "Assistant actuaire",
+            "Analyste actuariel"
+          ]
+        },
+        {
+          "id": "fin_comptabilite",
+          "label": "Comptabilité",
+          "aliases": [
+            "Comptabilité",
+            "Comptable"
+          ],
+          "common_titles": [
+            "Comptable",
+            "Aide-comptable",
+            "Assistant comptable",
+            "Cadre comptable",
+            "Chef comptable",
+            "Comptable général / auxiliaire",
+            "Comptable clients / fournisseurs",
+            "Responsable comptabilité"
+          ]
+        },
+        {
+          "id": "fin_expertise_comptable",
+          "label": "Expertise comptable et commissariat",
+          "aliases": [
+            "Expert-comptable",
+            "CAC"
+          ],
+          "common_titles": [
+            "Expert-comptable",
+            "Collaborateur cabinet d'expertise",
+            "Commissaire aux comptes (junior / senior)",
+            "Auditeur légal"
+          ]
+        },
+        {
+          "id": "fin_audit",
+          "label": "Audit",
+          "aliases": [
+            "Audit interne",
+            "Audit externe",
+            "Conseil audit comptabilité"
+          ],
+          "common_titles": [
+            "Auditeur interne",
+            "Auditeur externe",
+            "Auditeur financier",
+            "Auditeur junior / senior",
+            "Responsable audit interne"
+          ]
+        },
+        {
+          "id": "fin_controle_gestion",
+          "label": "Contrôle de gestion",
+          "aliases": [
+            "Contrôleur de gestion",
+            "Reporting"
+          ],
+          "common_titles": [
+            "Contrôleur de gestion",
+            "Analyste de gestion",
+            "Chargé de reporting",
+            "Business controller"
+          ]
+        },
+        {
+          "id": "fin_finance_entreprise",
+          "label": "Finance d'entreprise / direction financière",
+          "aliases": [
+            "DAF",
+            "Corporate finance"
+          ],
+          "common_titles": [
+            "Directeur financier (DAF)",
+            "Responsable financier",
+            "Trésorier d'entreprise",
+            "Credit manager",
+            "Analyste financier entreprise",
+            "Chargé de consolidation"
+          ]
+        },
+        {
+          "id": "fin_analyse_financiere",
+          "label": "Analyse financière et investissement",
+          "aliases": [
+            "Analyse financière",
+            "Investment"
+          ],
+          "common_titles": [
+            "Analyste financier",
+            "Ingénieur financier",
+            "Chargé d'études financières",
+            "Equity / credit research analyst"
+          ]
+        },
+        {
+          "id": "fin_tresorerie_marche",
+          "label": "Trésorerie et marchés financiers",
+          "aliases": [
+            "Marchés",
+            "Trésorerie bancaire",
+            "Bourse"
+          ],
+          "common_titles": [
+            "Trader / opérateur de marché",
+            "Middle / back office",
+            "Gestionnaire de trésorerie",
+            "Cambiste",
+            "Chargé de salle des marchés"
+          ]
+        },
+        {
+          "id": "fin_capital_investissement",
+          "label": "Capital-investissement et private equity",
+          "aliases": [
+            "Private equity",
+            "Capital investissement"
+          ],
+          "common_titles": [
+            "Analyste private equity",
+            "Chargé d'investissement",
+            "Associate capital-investissement"
+          ]
+        },
+        {
+          "id": "fin_fiscalite",
+          "label": "Fiscalité",
+          "aliases": [
+            "Fiscaliste",
+            "Impôts"
+          ],
+          "common_titles": [
+            "Fiscaliste",
+            "Collaborateur fiscal",
+            "Conseiller fiscal",
+            "Inspecteur des impôts (secteur public)"
+          ]
+        },
+        {
+          "id": "fin_tresorerie_publique",
+          "label": "Finances publiques et budget",
+          "aliases": [
+            "Budget",
+            "Trésor public",
+            "Planification"
+          ],
+          "common_titles": [
+            "Cadre budget / finances publiques",
+            "Agent du Trésor",
+            "Contrôleur budgétaire",
+            "Chargé de planification financière",
+            "Gestionnaire de projets financés (bailleurs)"
+          ]
+        },
+        {
+          "id": "fin_retraite_prestation",
+          "label": "Caisses de retraite et prévoyance",
+          "aliases": [
+            "Caisses de retraite",
+            "Prévoyance sociale"
+          ],
+          "common_titles": [
+            "Gestionnaire de prestations retraite",
+            "Agent de caisse de retraite",
+            "Chargé de prévoyance sociale"
+          ]
+        },
+        {
+          "id": "fin_paiement_fintech",
+          "label": "Paiement, mobile money et fintech",
+          "aliases": [
+            "Fintech",
+            "Mobile money",
+            "Paiements"
+          ],
+          "common_titles": [
+            "Chargé d'opérations mobile money",
+            "Analyste fraude paiements",
+            "Product manager fintech / paiements",
+            "Responsable agents / réseau mobile money",
+            "Compliance officer paiements"
+          ]
+        },
+        {
+          "id": "fin_risque_conformite",
+          "label": "Risques, conformité et LCB-FT",
+          "aliases": [
+            "Compliance",
+            "Risk",
+            "AML / LCB-FT"
+          ],
+          "common_titles": [
+            "Risk manager",
+            "Compliance officer",
+            "Analyste LCB-FT / AML",
+            "Contrôleur permanent / conformité",
+            "Responsable risques opérationnels"
+          ]
+        },
+        {
+          "id": "fin_back_office_bancaire",
+          "label": "Opérations et middle/back office bancaire",
+          "aliases": [
+            "Opérations bancaires",
+            "Back office"
+          ],
+          "common_titles": [
+            "Opérateur de back office",
+            "Chargé d'opérations bancaires",
+            "Gestionnaire de comptes titres",
+            "Agent de compensation / règlement"
+          ]
+        },
+        {
+          "id": "fin_credit_recouvrement",
+          "label": "Recouvrement et contentieux financier",
+          "aliases": [
+            "Recouvrement",
+            "Contentieux"
+          ],
+          "common_titles": [
+            "Chargé de recouvrement",
+            "Gestionnaire contentieux",
+            "Analyste impayés"
+          ]
+        },
+        {
+          "id": "fin_paie_social",
+          "label": "Paie et charges sociales (finance RH)",
+          "aliases": [
+            "Paie",
+            "Gestion de la paie"
+          ],
+          "common_titles": [
+            "Gestionnaire de paie",
+            "Comptable paie",
+            "Responsable administration du personnel / paie"
+          ]
+        },
+        {
+          "id": "fin_achat_finance",
+          "label": "Achats et contrôle coûts (finance opérationnelle)",
+          "aliases": [
+            "Contrôle coûts",
+            "Procurement finance"
+          ],
+          "common_titles": [
+            "Contrôleur des coûts",
+            "Acheteur / cost controller",
+            "Analyste spend / achats"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "administration_gestion",
+      "label": "Administration, gestion et secrétariat",
+      "aliases": [
+        "Administration et management",
+        "Gestion administrative",
+        "FM01 Administration, gestion et secrétariat",
+        "Secrétariat"
+      ],
+      "subcategories": [
+        {
+          "id": "admin_direction_generale",
+          "label": "Direction générale et management",
+          "aliases": [
+            "DG",
+            "Management général"
+          ],
+          "common_titles": [
+            "Directeur général",
+            "Directeur d'entité",
+            "Chef de service",
+            "Manager polyvalent",
+            "Assistant de direction"
+          ]
+        },
+        {
+          "id": "admin_secretariat",
+          "label": "Secrétariat et assistance",
+          "aliases": [
+            "Secrétaire",
+            "Assistant(e)"
+          ],
+          "common_titles": [
+            "Secrétaire de direction",
+            "Assistant administratif",
+            "Secrétaire bilingue",
+            "Office manager",
+            "Standardiste"
+          ]
+        },
+        {
+          "id": "admin_gestion_administrative",
+          "label": "Gestion administrative",
+          "aliases": [
+            "Back-office admin",
+            "Gestion documentaire"
+          ],
+          "common_titles": [
+            "Gestionnaire administratif",
+            "Archiviste",
+            "Chargé d'accueil",
+            "Agent administratif",
+            "Greffier administratif"
+          ]
+        },
+        {
+          "id": "admin_qualite_process",
+          "label": "Qualité, processus et organisation",
+          "aliases": [
+            "Qualité",
+            "Organisation"
+          ],
+          "common_titles": [
+            "Responsable qualité",
+            "Chargé d'organisation",
+            "Auditeur qualité (hors finance)",
+            "Process manager"
+          ]
+        },
+        {
+          "id": "admin_publique",
+          "label": "Administration publique",
+          "aliases": [
+            "Fonction publique",
+            "Collectivités"
+          ],
+          "common_titles": [
+            "Agent de la fonction publique",
+            "Secrétaire de mairie",
+            "Attaché d'administration",
+            "Cadre de collectivité",
+            "Chargé de mission publique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commerce_vente_marketing",
+      "label": "Commerce, vente et marketing",
+      "aliases": [
+        "Vente, commerce et distribution",
+        "FM03 Commerce, vente et marketing",
+        "Grande distribution"
+      ],
+      "subcategories": [
+        {
+          "id": "com_vente_terrain",
+          "label": "Vente terrain et force de vente",
+          "aliases": [
+            "Commercial terrain",
+            "Prospection"
+          ],
+          "common_titles": [
+            "Commercial terrain",
+            "Technico-commercial",
+            "Chargé d'affaires",
+            "Ingénieur d'affaires",
+            "Représentant / VR"
+          ]
+        },
+        {
+          "id": "com_vente_magasin",
+          "label": "Vente magasin et distribution",
+          "aliases": [
+            "Retail",
+            "Grande distribution"
+          ],
+          "common_titles": [
+            "Vendeur",
+            "Conseiller de vente",
+            "Chef de rayon",
+            "Responsable de magasin",
+            "Hôte / hôtesse de caisse",
+            "Merchandiser"
+          ]
+        },
+        {
+          "id": "com_e_commerce",
+          "label": "E-commerce et vente digitale",
+          "aliases": [
+            "E-commerce",
+            "Marketplace"
+          ],
+          "common_titles": [
+            "Responsable e-commerce",
+            "Community seller",
+            "Gestionnaire marketplace",
+            "Traffic manager"
+          ]
+        },
+        {
+          "id": "com_marketing",
+          "label": "Marketing",
+          "aliases": [
+            "Marketing stratégique / opérationnel"
+          ],
+          "common_titles": [
+            "Chargé de marketing",
+            "Chef de produit",
+            "Brand manager",
+            "Responsable marketing digital",
+            "Growth marketer"
+          ]
+        },
+        {
+          "id": "com_export_import",
+          "label": "Import-export et commerce international",
+          "aliases": [
+            "Commerce international"
+          ],
+          "common_titles": [
+            "Responsable import-export",
+            "Transit commercial",
+            "Chargé d'affaires internationales",
+            "Déclarant en douane (commercial)"
+          ]
+        },
+        {
+          "id": "com_relation_client",
+          "label": "Relation client et CRM commercial",
+          "aliases": [
+            "Customer success",
+            "SAV commercial"
+          ],
+          "common_titles": [
+            "Chargé de relation client",
+            "Customer success manager",
+            "Télévendeur",
+            "Account manager"
+          ]
+        },
+        {
+          "id": "com_achat_negoce",
+          "label": "Achats et négoce",
+          "aliases": [
+            "Procurement commercial",
+            "Négoce"
+          ],
+          "common_titles": [
+            "Acheteur",
+            "Category manager",
+            "Négociant",
+            "Approvisionneur commercial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ressources_humaines",
+      "label": "Ressources humaines",
+      "aliases": [
+        "RH",
+        "FM12 Ressources humaines",
+        "Gestion du personnel"
+      ],
+      "subcategories": [
+        {
+          "id": "rh_administration_personnel",
+          "label": "Administration du personnel",
+          "aliases": [
+            "Paie RH",
+            "SIRH"
+          ],
+          "common_titles": [
+            "Gestionnaire RH",
+            "Assistant RH",
+            "Gestionnaire de paie",
+            "Administrateur SIRH"
+          ]
+        },
+        {
+          "id": "rh_recrutement",
+          "label": "Recrutement et talent acquisition",
+          "aliases": [
+            "Recrutement",
+            "Chasse"
+          ],
+          "common_titles": [
+            "Chargé de recrutement",
+            "Talent acquisition",
+            "Chasseur de têtes",
+            "Responsable recrutement"
+          ]
+        },
+        {
+          "id": "rh_formation_dev",
+          "label": "Formation et développement RH",
+          "aliases": [
+            "L&D",
+            "GPEC"
+          ],
+          "common_titles": [
+            "Responsable formation",
+            "Chargé de développement RH",
+            "Coach interne",
+            "Responsable GPEC"
+          ]
+        },
+        {
+          "id": "rh_relations_sociales",
+          "label": "Relations sociales et droit social",
+          "aliases": [
+            "Relations sociales"
+          ],
+          "common_titles": [
+            "Responsable relations sociales",
+            "Chargé de droit social",
+            "Conseiller en relations du travail"
+          ]
+        },
+        {
+          "id": "rh_direction",
+          "label": "Direction RH",
+          "aliases": [
+            "DRH"
+          ],
+          "common_titles": [
+            "DRH",
+            "RRH",
+            "Business partner RH"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "juridique",
+      "label": "Juridique et justice",
+      "aliases": [
+        "Droit et justice",
+        "FM13 Juridique",
+        "Activités juridiques"
+      ],
+      "subcategories": [
+        {
+          "id": "jur_avocat_conseil",
+          "label": "Avocats et conseil juridique",
+          "aliases": [
+            "Avocat",
+            "Conseil juridique"
+          ],
+          "common_titles": [
+            "Avocat",
+            "Collaborateur avocat",
+            "Juriste d'entreprise",
+            "Conseiller juridique"
+          ]
+        },
+        {
+          "id": "jur_notariat",
+          "label": "Notariat et actes",
+          "aliases": [
+            "Notaire"
+          ],
+          "common_titles": [
+            "Notaire",
+            "Clerc de notaire",
+            "Assistant notarial"
+          ]
+        },
+        {
+          "id": "jur_contentieux",
+          "label": "Contentieux et litiges",
+          "aliases": [
+            "Contentieux"
+          ],
+          "common_titles": [
+            "Juriste contentieux",
+            "Huissier / commissaire de justice",
+            "Chargé de contentieux"
+          ]
+        },
+        {
+          "id": "jur_compliance_reglementaire",
+          "label": "Conformité réglementaire (hors banque)",
+          "aliases": [
+            "Compliance juridique"
+          ],
+          "common_titles": [
+            "Juriste compliance",
+            "Responsable réglementaire",
+            "Délégué à la protection des données (DPO)"
+          ]
+        },
+        {
+          "id": "jur_justice_publique",
+          "label": "Justice et greffe",
+          "aliases": [
+            "Magistrature",
+            "Greffe"
+          ],
+          "common_titles": [
+            "Greffier",
+            "Assistant de justice",
+            "Conseiller juridique public",
+            "Officier de police judiciaire (volet juridique)"
+          ]
+        },
+        {
+          "id": "jur_foncier_immobilier",
+          "label": "Droit foncier et immobilier",
+          "aliases": [
+            "Foncier",
+            "Immobilier juridique"
+          ],
+          "common_titles": [
+            "Juriste immobilier",
+            "Juriste foncier / cadastre",
+            "Conseil en droit des affaires immobilières"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "education_formation",
+      "label": "Enseignement, formation et recherche",
+      "aliases": [
+        "Enseignement et formation",
+        "FM09 Éducation et formation",
+        "Pédagogie"
+      ],
+      "subcategories": [
+        {
+          "id": "edu_enseignement_primaire_secondaire",
+          "label": "Enseignement primaire et secondaire",
+          "aliases": [
+            "Professeur",
+            "Instituteur"
+          ],
+          "common_titles": [
+            "Instituteur / professeur des écoles",
+            "Professeur de collège / lycée",
+            "Enseignant vacataire",
+            "Surveillant / éducateur scolaire"
+          ]
+        },
+        {
+          "id": "edu_enseignement_superieur",
+          "label": "Enseignement supérieur",
+          "aliases": [
+            "Université",
+            "Grande école"
+          ],
+          "common_titles": [
+            "Enseignant-chercheur",
+            "Maître-assistant",
+            "Professeur d'université",
+            "Chargé de cours"
+          ]
+        },
+        {
+          "id": "edu_formation_pro",
+          "label": "Formation professionnelle",
+          "aliases": [
+            "Formateur",
+            "OF"
+          ],
+          "common_titles": [
+            "Formateur professionnel",
+            "Ingénieur pédagogique",
+            "Responsable organisme de formation",
+            "Conseiller en formation"
+          ]
+        },
+        {
+          "id": "edu_orientation",
+          "label": "Orientation et accompagnement scolaire",
+          "aliases": [
+            "Orientation"
+          ],
+          "common_titles": [
+            "Conseiller d'orientation",
+            "Coach scolaire / orientation",
+            "Psychologue scolaire"
+          ]
+        },
+        {
+          "id": "edu_recherche",
+          "label": "Recherche scientifique",
+          "aliases": [
+            "Recherche",
+            "Labo"
+          ],
+          "common_titles": [
+            "Chercheur",
+            "Ingénieur de recherche",
+            "Assistant de recherche",
+            "Technicien de laboratoire de recherche"
+          ]
+        },
+        {
+          "id": "edu_vie_scolaire",
+          "label": "Vie scolaire et administration éducative",
+          "aliases": [
+            "Administration scolaire"
+          ],
+          "common_titles": [
+            "Proviseur / directeur d'école",
+            "Secrétaire scolaire",
+            "Gestionnaire d'établissement",
+            "Chargé de scolarité"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logistique_transport_achats",
+      "label": "Logistique, transport et achats",
+      "aliases": [
+        "Transport et logistique",
+        "FM10 Logistique, transport et achats",
+        "Supply chain"
+      ],
+      "subcategories": [
+        {
+          "id": "log_entrepot",
+          "label": "Entrepôt et magasinage",
+          "aliases": [
+            "Warehouse",
+            "Magasin"
+          ],
+          "common_titles": [
+            "Magasinier",
+            "Cariste",
+            "Responsable d'entrepôt",
+            "Préparateur de commandes",
+            "Gestionnaire de stocks"
+          ]
+        },
+        {
+          "id": "log_supply_chain",
+          "label": "Supply chain et planification",
+          "aliases": [
+            "Supply chain",
+            "Planification"
+          ],
+          "common_titles": [
+            "Supply chain manager",
+            "Planificateur / ordonnanceur",
+            "Responsable logistique",
+            "Demand planner"
+          ]
+        },
+        {
+          "id": "log_transport_routier",
+          "label": "Transport routier",
+          "aliases": [
+            "Fret routier",
+            "Chauffeur"
+          ],
+          "common_titles": [
+            "Chauffeur poids lourd",
+            "Chauffeur livreur",
+            "Exploitant transport",
+            "Dispatcher"
+          ]
+        },
+        {
+          "id": "log_transit_douane",
+          "label": "Transit, douane et fret international",
+          "aliases": [
+            "Transit",
+            "Freight forwarding"
+          ],
+          "common_titles": [
+            "Transitaire",
+            "Déclarant en douane",
+            "Agent de fret",
+            "Responsable transit portuaire"
+          ]
+        },
+        {
+          "id": "log_maritime_aerien",
+          "label": "Transport maritime et aérien (exploitation)",
+          "aliases": [
+            "Shipping",
+            "Air freight"
+          ],
+          "common_titles": [
+            "Agent maritime",
+            "Agent de fret aérien",
+            "Coordinateur multimodal"
+          ]
+        },
+        {
+          "id": "log_achats_appro",
+          "label": "Achats et approvisionnement",
+          "aliases": [
+            "Approvisionnement",
+            "Procurement"
+          ],
+          "common_titles": [
+            "Acheteur logistique",
+            "Approvisionneur",
+            "Responsable achats",
+            "Category buyer"
+          ]
+        },
+        {
+          "id": "log_courrier_messagerie",
+          "label": "Courrier et messagerie",
+          "aliases": [
+            "Express",
+            "Colis"
+          ],
+          "common_titles": [
+            "Coursier",
+            "Agent de messagerie",
+            "Responsable distribution last-mile"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hotellerie_restauration_tourisme",
+      "label": "Hôtellerie, restauration et tourisme",
+      "aliases": [
+        "Hôtellerie restauration tourisme",
+        "FM11 Hôtellerie, restauration et tourisme",
+        "Tourisme"
+      ],
+      "subcategories": [
+        {
+          "id": "hrt_hotellerie",
+          "label": "Hôtellerie",
+          "aliases": [
+            "Hôtel",
+            "Réception"
+          ],
+          "common_titles": [
+            "Réceptionniste",
+            "Gouvernant(e)",
+            "Directeur d'hôtel",
+            "Yield / revenue manager",
+            "Concierge"
+          ]
+        },
+        {
+          "id": "hrt_restauration",
+          "label": "Restauration",
+          "aliases": [
+            "Restaurant",
+            "Cuisine"
+          ],
+          "common_titles": [
+            "Cuisinier",
+            "Chef de partie",
+            "Chef de cuisine",
+            "Serveur",
+            "Maître d'hôtel",
+            "Barman",
+            "Pâtissier"
+          ]
+        },
+        {
+          "id": "hrt_tourisme",
+          "label": "Tourisme et agences",
+          "aliases": [
+            "Agence de voyage",
+            "Tour opérateur"
+          ],
+          "common_titles": [
+            "Agent de voyage",
+            "Guide touristique",
+            "Chargé de tourisme",
+            "Conseiller voyages",
+            "Community manager tourisme"
+          ]
+        },
+        {
+          "id": "hrt_evenementiel",
+          "label": "Événementiel et MICE",
+          "aliases": [
+            "Événementiel"
+          ],
+          "common_titles": [
+            "Chef de projet événementiel",
+            "Régisseur",
+            "Wedding / event planner"
+          ]
+        },
+        {
+          "id": "hrt_loisirs_loisirs_hoteliers",
+          "label": "Loisirs hôteliers et clubs",
+          "aliases": [
+            "Club",
+            "Animation hôtelière"
+          ],
+          "common_titles": [
+            "Animateur club",
+            "Responsable loisirs hôtel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agriculture_elevage_peche",
+      "label": "Agriculture, élevage, pêche et agroalimentaire",
+      "aliases": [
+        "Agriculture élevage agroalimentaire",
+        "FM07 Agriculture, élevage, pêche et environnement",
+        "Agroalimentaire"
+      ],
+      "subcategories": [
+        {
+          "id": "agri_production_vegetale",
+          "label": "Production végétale et cultures",
+          "aliases": [
+            "Agronomie",
+            "Cultures"
+          ],
+          "common_titles": [
+            "Agriculteur / exploitant",
+            "Ingénieur agronome",
+            "Technicien agricole",
+            "Chef de culture",
+            "Conseiller agricole"
+          ]
+        },
+        {
+          "id": "agri_elevage",
+          "label": "Élevage et productions animales",
+          "aliases": [
+            "Élevage"
+          ],
+          "common_titles": [
+            "Éleveur",
+            "Technicien d'élevage",
+            "Inséminateur",
+            "Responsable ferme"
+          ]
+        },
+        {
+          "id": "agri_peche_aquaculture",
+          "label": "Pêche, aquaculture et économie maritime",
+          "aliases": [
+            "Pêche",
+            "Aquaculture",
+            "Maritime"
+          ],
+          "common_titles": [
+            "Pêcheur",
+            "Aquaculteur",
+            "Technicien aquaculture",
+            "Agent des pêches",
+            "Capitaine de pêche"
+          ]
+        },
+        {
+          "id": "agri_agroalimentaire",
+          "label": "Agroalimentaire et transformation",
+          "aliases": [
+            "Industrie agroalimentaire",
+            "Transformation"
+          ],
+          "common_titles": [
+            "Technicien agroalimentaire",
+            "Responsable production agro",
+            "Contrôleur qualité alimentaire",
+            "Conducteur de ligne"
+          ]
+        },
+        {
+          "id": "agri_foret",
+          "label": "Forêt et sylviculture",
+          "aliases": [
+            "Foresterie"
+          ],
+          "common_titles": [
+            "Ingénieur forestier",
+            "Technicien forestier",
+            "Agent des eaux et forêts"
+          ]
+        },
+        {
+          "id": "agri_conseil_dev_rural",
+          "label": "Conseil agricole et développement rural",
+          "aliases": [
+            "Vulgarisation",
+            "Développement rural"
+          ],
+          "common_titles": [
+            "Vulgarisateur agricole",
+            "Agent de développement rural",
+            "Chargé de projet agricole",
+            "Formateur FJA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "environnement_developpement_durable",
+      "label": "Environnement et développement durable",
+      "aliases": [
+        "Environnement",
+        "Développement durable",
+        "Métiers verts"
+      ],
+      "subcategories": [
+        {
+          "id": "env_gestion_environnement",
+          "label": "Gestion de l'environnement",
+          "aliases": [
+            "Environnement"
+          ],
+          "common_titles": [
+            "Chargé d'environnement",
+            "Ingénieur environnement",
+            "Écologue",
+            "Responsable RSE / développement durable"
+          ]
+        },
+        {
+          "id": "env_dechets_recyclage",
+          "label": "Déchets et recyclage",
+          "aliases": [
+            "Gestion des déchets"
+          ],
+          "common_titles": [
+            "Responsable déchets",
+            "Technicien recyclage",
+            "Agent de collecte",
+            "Valoriste"
+          ]
+        },
+        {
+          "id": "env_climat_biodiversite",
+          "label": "Climat et biodiversité",
+          "aliases": [
+            "Climat",
+            "Biodiversité"
+          ],
+          "common_titles": [
+            "Chargé climat",
+            "Spécialiste biodiversité",
+            "Carbon / ESG analyst"
+          ]
+        },
+        {
+          "id": "env_evaluation_impact",
+          "label": "Études d'impact et normes",
+          "aliases": [
+            "EIE",
+            "Normes environnementales"
+          ],
+          "common_titles": [
+            "Chargé d'études d'impact",
+            "Auditeur environnemental",
+            "Consultant ESG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "industrie_production_maintenance",
+      "label": "Industrie, production et maintenance",
+      "aliases": [
+        "Industrie et artisanat",
+        "FM06 Industrie, production et maintenance",
+        "Production"
+      ],
+      "subcategories": [
+        {
+          "id": "ind_production",
+          "label": "Production industrielle",
+          "aliases": [
+            "Usine",
+            "Atelier"
+          ],
+          "common_titles": [
+            "Opérateur de production",
+            "Chef d'équipe production",
+            "Responsable d'atelier",
+            "Conducteur de machine"
+          ]
+        },
+        {
+          "id": "ind_maintenance",
+          "label": "Maintenance industrielle",
+          "aliases": [
+            "Maintenance",
+            "TPM"
+          ],
+          "common_titles": [
+            "Technicien de maintenance",
+            "Électromécanicien",
+            "Responsable maintenance",
+            "Mécanicien industriel"
+          ]
+        },
+        {
+          "id": "ind_methode_industrialisation",
+          "label": "Méthodes et industrialisation",
+          "aliases": [
+            "Méthodes",
+            "Process"
+          ],
+          "common_titles": [
+            "Technicien méthodes",
+            "Ingénieur industrialisation",
+            "Amélioration continue / lean"
+          ]
+        },
+        {
+          "id": "ind_qhse_industrie",
+          "label": "QHSE industrie",
+          "aliases": [
+            "QHSE",
+            "HSE"
+          ],
+          "common_titles": [
+            "Responsable QHSE",
+            "Animateur sécurité",
+            "Contrôleur qualité industriël"
+          ]
+        },
+        {
+          "id": "ind_chimie_process",
+          "label": "Chimie et industries de process",
+          "aliases": [
+            "Chimie",
+            "Process"
+          ],
+          "common_titles": [
+            "Technicien chimiste",
+            "Opérateur process",
+            "Ingénieur procédés"
+          ]
+        },
+        {
+          "id": "ind_metallurgie_mecanique",
+          "label": "Métallurgie et mécanique",
+          "aliases": [
+            "Métaux",
+            "Usinage"
+          ],
+          "common_titles": [
+            "Tourneur-fraiseur",
+            "Soudeur",
+            "Chaudronnier",
+            "Ingénieur mécanicien"
+          ]
+        },
+        {
+          "id": "ind_textile",
+          "label": "Textile et confection industrielle",
+          "aliases": [
+            "Textile"
+          ],
+          "common_titles": [
+            "Opérateur textile",
+            "Responsable confection",
+            "Contrôleur qualité textile"
+          ]
+        },
+        {
+          "id": "ind_bois",
+          "label": "Bois et menuiserie industrielle",
+          "aliases": [
+            "Bois"
+          ],
+          "common_titles": [
+            "Menuisier",
+            "Ébéniste",
+            "Technicien bois"
+          ]
+        },
+        {
+          "id": "ind_agro_equipement",
+          "label": "Agroéquipement et machines",
+          "aliases": [
+            "Agroéquipement"
+          ],
+          "common_titles": [
+            "Technicien agroéquipement",
+            "Mécanicien engins agricoles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energie_mines_hydrocarbures",
+      "label": "Énergie, mines, pétrole et gaz",
+      "aliases": [
+        "Énergie mines pétrole gaz",
+        "Mines et hydrocarbures",
+        "Énergie"
+      ],
+      "subcategories": [
+        {
+          "id": "ene_electricite",
+          "label": "Électricité et réseaux électriques",
+          "aliases": [
+            "Électricité",
+            "Distribution électrique"
+          ],
+          "common_titles": [
+            "Électricien haute / basse tension",
+            "Technicien réseaux électriques",
+            "Ingénieur électrique",
+            "Agent SENELEC / CIE (opérateur)"
+          ]
+        },
+        {
+          "id": "ene_renouvelables",
+          "label": "Énergies renouvelables",
+          "aliases": [
+            "Solaire",
+            "Éolien",
+            "ENR"
+          ],
+          "common_titles": [
+            "Technicien solaire / PV",
+            "Ingénieur ENR",
+            "Installateur photovoltaïque",
+            "Chef de projet solaire"
+          ]
+        },
+        {
+          "id": "ene_petrole_gaz",
+          "label": "Pétrole et gaz",
+          "aliases": [
+            "Oil & gas",
+            "Hydrocarbures"
+          ],
+          "common_titles": [
+            "Technicien pétrole",
+            "Ingénieur pétrole / gaz",
+            "Opérateur de raffinerie",
+            "HSE oil & gas"
+          ]
+        },
+        {
+          "id": "ene_mines",
+          "label": "Mines et carrières",
+          "aliases": [
+            "Mines",
+            "Extraction"
+          ],
+          "common_titles": [
+            "Ingénieur des mines",
+            "Géologue minier",
+            "Technicien mines",
+            "Opérateur engins de carrière",
+            "Foreman / chef de poste mine"
+          ]
+        },
+        {
+          "id": "ene_eau_energie",
+          "label": "Services énergétiques et utilities",
+          "aliases": [
+            "Utilities"
+          ],
+          "common_titles": [
+            "Technicien utilities",
+            "Responsable énergie site",
+            "Chargé d'efficacité énergétique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automobile_ferroviaire",
+      "label": "Automobile, engins et ferroviaire",
+      "aliases": [
+        "Automobile et chemins de fer",
+        "Automobile",
+        "Ferroviaire"
+      ],
+      "subcategories": [
+        {
+          "id": "auto_mecanique",
+          "label": "Mécanique automobile",
+          "aliases": [
+            "Garage",
+            "Réparation auto"
+          ],
+          "common_titles": [
+            "Mécanicien automobile",
+            "Électricien auto",
+            "Chef d'atelier",
+            "Diagnostiqueur auto"
+          ]
+        },
+        {
+          "id": "auto_vente_apres_vente",
+          "label": "Vente et après-vente automobile",
+          "aliases": [
+            "Concession",
+            "SAV auto"
+          ],
+          "common_titles": [
+            "Conseiller commercial auto",
+            "Conseiller SAV",
+            "Responsable concession"
+          ]
+        },
+        {
+          "id": "auto_engins",
+          "label": "Engins de chantier et poids lourds",
+          "aliases": [
+            "Engins",
+            "PL"
+          ],
+          "common_titles": [
+            "Mécanicien engins",
+            "Conducteur d'engins",
+            "Technicien PL"
+          ]
+        },
+        {
+          "id": "auto_ferroviaire",
+          "label": "Ferroviaire",
+          "aliases": [
+            "Chemin de fer",
+            "Rail"
+          ],
+          "common_titles": [
+            "Cheminot",
+            "Conducteur de train",
+            "Technicien maintenance ferroviaire",
+            "Agent circulation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aeronautique_aviation",
+      "label": "Aéronautique et aviation civile",
+      "aliases": [
+        "Aéronautique",
+        "Aviation civile",
+        "Aérien"
+      ],
+      "subcategories": [
+        {
+          "id": "aero_maintenance",
+          "label": "Maintenance aéronautique",
+          "aliases": [
+            "MRO",
+            "Avionique"
+          ],
+          "common_titles": [
+            "Technicien maintenance aéronautique",
+            "Mécanicien avion",
+            "Avionicien"
+          ]
+        },
+        {
+          "id": "aero_operations",
+          "label": "Opérations aériennes et aéroportuaires",
+          "aliases": [
+            "Aéroport",
+            "Ops aériennes"
+          ],
+          "common_titles": [
+            "Agent d'escale",
+            "Dispatcher aérien",
+            "Chef d'escale",
+            "Agent de piste",
+            "Contrôleur aérien (si applicable)"
+          ]
+        },
+        {
+          "id": "aero_pilote_cabin",
+          "label": "Personnel navigant",
+          "aliases": [
+            "PNT",
+            "PNC"
+          ],
+          "common_titles": [
+            "Pilote",
+            "Hôtesse / steward",
+            "Instructeur de vol"
+          ]
+        },
+        {
+          "id": "aero_ingenierie",
+          "label": "Ingénierie aéronautique",
+          "aliases": [
+            "Ingénierie aéro"
+          ],
+          "common_titles": [
+            "Ingénieur aéronautique",
+            "Ingénieur structures aéro",
+            "Qualiticien aéronautique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "communication_medias",
+      "label": "Communication, médias et journalisme",
+      "aliases": [
+        "Journalisme, communication et médias",
+        "FM15 Communication, médias et arts",
+        "Médias"
+      ],
+      "subcategories": [
+        {
+          "id": "com_communication_entreprise",
+          "label": "Communication d'entreprise",
+          "aliases": [
+            "Com' interne / externe"
+          ],
+          "common_titles": [
+            "Chargé de communication",
+            "Responsable communication",
+            "Attaché de presse",
+            "Community manager"
+          ]
+        },
+        {
+          "id": "com_journalisme",
+          "label": "Journalisme",
+          "aliases": [
+            "Presse",
+            "Média"
+          ],
+          "common_titles": [
+            "Journaliste",
+            "Reporter",
+            "Rédacteur",
+            "Correspondent local"
+          ]
+        },
+        {
+          "id": "com_audiovisuel",
+          "label": "Audiovisuel et production",
+          "aliases": [
+            "AV",
+            "Production"
+          ],
+          "common_titles": [
+            "Réalisateur",
+            "Cadreur",
+            "Monteur",
+            "Technicien audiovisuel",
+            "Producteur"
+          ]
+        },
+        {
+          "id": "com_edition",
+          "label": "Édition et librairie",
+          "aliases": [
+            "Édition"
+          ],
+          "common_titles": [
+            "Éditeur",
+            "Correcteur",
+            "Libraire",
+            "Chargé d'édition"
+          ]
+        },
+        {
+          "id": "com_publicite",
+          "label": "Publicité et création pub",
+          "aliases": [
+            "Pub",
+            "Agence"
+          ],
+          "common_titles": [
+            "Concepteur-rédacteur",
+            "Media planner",
+            "Directeur artistique pub",
+            "Traffic manager agence"
+          ]
+        },
+        {
+          "id": "com_traduction",
+          "label": "Traduction et interprétation",
+          "aliases": [
+            "Langues"
+          ],
+          "common_titles": [
+            "Traducteur",
+            "Interprète",
+            "Localisateur"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art_culture_patrimoine",
+      "label": "Art, culture et patrimoine",
+      "aliases": [
+        "Art culture patrimoine",
+        "Culture et patrimoine",
+        "Arts"
+      ],
+      "subcategories": [
+        {
+          "id": "art_creation",
+          "label": "Arts plastiques et création",
+          "aliases": [
+            "Arts plastiques"
+          ],
+          "common_titles": [
+            "Artiste plasticien",
+            "Illustrateur",
+            "Designer graphique (art)",
+            "Sculpteur"
+          ]
+        },
+        {
+          "id": "art_spectacle",
+          "label": "Arts du spectacle",
+          "aliases": [
+            "Spectacle vivant"
+          ],
+          "common_titles": [
+            "Comédien",
+            "Musicien",
+            "Danseur",
+            "Régisseur spectacle",
+            "Technicien plateau"
+          ]
+        },
+        {
+          "id": "art_patrimoine",
+          "label": "Patrimoine, musées et archives",
+          "aliases": [
+            "Musée",
+            "Archives"
+          ],
+          "common_titles": [
+            "Conservateur",
+            "Guide de musée",
+            "Archiviste culturel",
+            "Médiateur culturel"
+          ]
+        },
+        {
+          "id": "art_artisanat_art",
+          "label": "Artisanat d'art",
+          "aliases": [
+            "Artisanat d'art"
+          ],
+          "common_titles": [
+            "Bijoutier",
+            "Céramiste",
+            "Artisan d'art",
+            "Restaurateur d'œuvres"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mode_beaute_habillement",
+      "label": "Mode, habillement et beauté",
+      "aliases": [
+        "Habillement et beauté",
+        "Mode",
+        "Cosmétique"
+      ],
+      "subcategories": [
+        {
+          "id": "mode_stylisme",
+          "label": "Stylisme et création mode",
+          "aliases": [
+            "Mode",
+            "Stylisme"
+          ],
+          "common_titles": [
+            "Styliste",
+            "Modéliste",
+            "Designer mode",
+            "Chef de produit mode"
+          ]
+        },
+        {
+          "id": "mode_confection_retail",
+          "label": "Confection et retail mode",
+          "aliases": [
+            "Prêt-à-porter"
+          ],
+          "common_titles": [
+            "Retoucheur",
+            "Vendeur mode",
+            "Visual merchandiser mode"
+          ]
+        },
+        {
+          "id": "beaute_soins",
+          "label": "Beauté et soins corporels",
+          "aliases": [
+            "Beauté",
+            "Esthétique",
+            "Cosmétique"
+          ],
+          "common_titles": [
+            "Esthéticien(ne)",
+            "Coiffeur(se)",
+            "Prothésiste ongulaire",
+            "Maquilleur",
+            "Conseiller beauté"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "immobilier",
+      "label": "Immobilier",
+      "aliases": [
+        "Immobilier",
+        "Promotion immobilière",
+        "Transaction"
+      ],
+      "subcategories": [
+        {
+          "id": "immo_transaction",
+          "label": "Transaction et location",
+          "aliases": [
+            "Agence immobilière"
+          ],
+          "common_titles": [
+            "Agent immobilier",
+            "Négociateur immobilier",
+            "Conseiller location",
+            "Chasseur immobilier"
+          ]
+        },
+        {
+          "id": "immo_gestion",
+          "label": "Gestion locative et syndic",
+          "aliases": [
+            "Gestion locative",
+            "Syndic"
+          ],
+          "common_titles": [
+            "Gestionnaire locatif",
+            "Syndic de copropriété",
+            "Chargé de patrimoine immobilier"
+          ]
+        },
+        {
+          "id": "immo_promotion",
+          "label": "Promotion et développement immobilier",
+          "aliases": [
+            "Promoteurs"
+          ],
+          "common_titles": [
+            "Promoteurs immobiliers",
+            "Chargé d'opérations immobilières",
+            "Responsable commercial promotion"
+          ]
+        },
+        {
+          "id": "immo_expertise",
+          "label": "Expertise et évaluation",
+          "aliases": [
+            "Expertise immobilière"
+          ],
+          "common_titles": [
+            "Expert immobilier",
+            "Évaluateur",
+            "Diagnostiqueur immobilier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projets_developpement_humanitaire",
+      "label": "Gestion de projets, développement et humanitaire",
+      "aliases": [
+        "FM14 Gestion de projets, développement et humanitaire",
+        "ONG",
+        "Coopération"
+      ],
+      "subcategories": [
+        {
+          "id": "proj_gestion_projet",
+          "label": "Gestion de projet",
+          "aliases": [
+            "PMO",
+            "Chef de projet"
+          ],
+          "common_titles": [
+            "Chef de projet",
+            "Coordinateur de projet",
+            "PMO",
+            "Chargé de suivi-évaluation (MEAL)"
+          ]
+        },
+        {
+          "id": "proj_developpement",
+          "label": "Développement local et coopération",
+          "aliases": [
+            "Développement",
+            "Coopération"
+          ],
+          "common_titles": [
+            "Chargé de développement",
+            "Agent de développement",
+            "Conseiller en coopération",
+            "Chargé de partenariats"
+          ]
+        },
+        {
+          "id": "proj_humanitaire",
+          "label": "Humanitaire et urgence",
+          "aliases": [
+            "ONG",
+            "Aide humanitaire"
+          ],
+          "common_titles": [
+            "Coordinateur humanitaire",
+            "Logisticien humanitaire",
+            "Chargé de programmes ONG",
+            "Officer protection / WASH / health programs"
+          ]
+        },
+        {
+          "id": "proj_bailleurs",
+          "label": "Gestion de financements et bailleurs",
+          "aliases": [
+            "Bailleurs",
+            "Grants"
+          ],
+          "common_titles": [
+            "Grant manager",
+            "Chargé de reporting bailleurs",
+            "Fundraising officer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "securite_defense_services",
+      "label": "Sécurité, défense et services aux personnes",
+      "aliases": [
+        "Défense et sécurité",
+        "FM16 Sécurité, nettoyage et services aux personnes",
+        "Sécurité"
+      ],
+      "subcategories": [
+        {
+          "id": "sec_privee",
+          "label": "Sécurité privée",
+          "aliases": [
+            "Gardiennage",
+            "SSIAP"
+          ],
+          "common_titles": [
+            "Agent de sécurité",
+            "Chef d'équipe sécurité",
+            "Agent de prévention",
+            "Contrôleur d'accès"
+          ]
+        },
+        {
+          "id": "sec_defense",
+          "label": "Défense et forces armées",
+          "aliases": [
+            "Armée",
+            "Défense"
+          ],
+          "common_titles": [
+            "Militaire",
+            "Gendarme",
+            "Officier",
+            "Personnel de soutien défense"
+          ]
+        },
+        {
+          "id": "sec_police",
+          "label": "Police et ordre public",
+          "aliases": [
+            "Police"
+          ],
+          "common_titles": [
+            "Policier",
+            "Agent de police municipale",
+            "Enquêteur"
+          ]
+        },
+        {
+          "id": "sec_incendie",
+          "label": "Secours et incendie",
+          "aliases": [
+            "Pompiers"
+          ],
+          "common_titles": [
+            "Sapeur-pompier",
+            "Agent de sécurité incendie",
+            "Secouriste professionnel"
+          ]
+        },
+        {
+          "id": "sec_nettoyage",
+          "label": "Nettoyage et propreté",
+          "aliases": [
+            "Propreté",
+            "Cleaning"
+          ],
+          "common_titles": [
+            "Agent de nettoyage",
+            "Chef d'équipe propreté",
+            "Technicien de surface"
+          ]
+        },
+        {
+          "id": "sec_services_personne",
+          "label": "Services à la personne",
+          "aliases": [
+            "Aide à domicile",
+            "SAP"
+          ],
+          "common_titles": [
+            "Aide à domicile",
+            "Auxiliaire de vie",
+            "Garde d'enfants",
+            "Employé de maison"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sport_animation_loisirs",
+      "label": "Sport, animation et loisirs",
+      "aliases": [
+        "Sport",
+        "Animation et loisir",
+        "Sport animation"
+      ],
+      "subcategories": [
+        {
+          "id": "sport_encadrement",
+          "label": "Encadrement sportif",
+          "aliases": [
+            "Coach",
+            "Éducateur sportif"
+          ],
+          "common_titles": [
+            "Éducateur sportif",
+            "Entraîneur",
+            "Coach sportif",
+            "Moniteur"
+          ]
+        },
+        {
+          "id": "sport_animation",
+          "label": "Animation socio-culturelle",
+          "aliases": [
+            "Animation"
+          ],
+          "common_titles": [
+            "Animateur",
+            "Directeur de centre de loisirs",
+            "Animateur jeunesse"
+          ]
+        },
+        {
+          "id": "sport_gestion",
+          "label": "Gestion d'équipements et clubs",
+          "aliases": [
+            "Club",
+            "Salle de sport"
+          ],
+          "common_titles": [
+            "Responsable de salle de sport",
+            "Gestionnaire d'équipement sportif",
+            "Agent d'accueil sportif"
+          ]
+        },
+        {
+          "id": "sport_evenementiel",
+          "label": "Événementiel sportif",
+          "aliases": [
+            "Events sport"
+          ],
+          "common_titles": [
+            "Organisateur d'événements sportifs",
+            "Régisseur sportif"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conseil_services_professionnels",
+      "label": "Conseil et services professionnels",
+      "aliases": [
+        "Conseil et relation d'aide",
+        "Consulting",
+        "Services aux entreprises"
+      ],
+      "subcategories": [
+        {
+          "id": "conseil_strategie",
+          "label": "Conseil en stratégie et management",
+          "aliases": [
+            "Consulting",
+            "Cabinet"
+          ],
+          "common_titles": [
+            "Consultant",
+            "Consultant junior / senior",
+            "Manager de conseil",
+            "Associé cabinet"
+          ]
+        },
+        {
+          "id": "conseil_organisation",
+          "label": "Conseil en organisation et transformation",
+          "aliases": [
+            "Transformation",
+            "Change"
+          ],
+          "common_titles": [
+            "Consultant organisation",
+            "Change manager",
+            "Business analyst (conseil)"
+          ]
+        },
+        {
+          "id": "conseil_accompagnement",
+          "label": "Accompagnement et relation d'aide",
+          "aliases": [
+            "Coaching",
+            "Orientation pro"
+          ],
+          "common_titles": [
+            "Coach professionnel",
+            "Conseiller d'insertion",
+            "Mentor",
+            "Psychologue du travail"
+          ]
+        },
+        {
+          "id": "conseil_etudes",
+          "label": "Études et recherche appliquée",
+          "aliases": [
+            "Études",
+            "Survey"
+          ],
+          "common_titles": [
+            "Chargé d'études",
+            "Statisticien",
+            "Enquêteur",
+            "Analyste de marché"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biologie_chimie_labo",
+      "label": "Biologie, chimie et laboratoires",
+      "aliases": [
+        "Biologie et chimie",
+        "Laboratoire",
+        "Sciences de la vie (hors soin)"
+      ],
+      "subcategories": [
+        {
+          "id": "bio_laboratoire",
+          "label": "Laboratoire de biologie / chimie",
+          "aliases": [
+            "Labo",
+            "Analyses"
+          ],
+          "common_titles": [
+            "Technicien de laboratoire",
+            "Chimiste",
+            "Biologiste",
+            "Assistant de laboratoire"
+          ]
+        },
+        {
+          "id": "bio_biotech",
+          "label": "Biotechnologie",
+          "aliases": [
+            "Biotech"
+          ],
+          "common_titles": [
+            "Technicien biotech",
+            "Ingénieur biotechnologie",
+            "Chercheur biotech"
+          ]
+        },
+        {
+          "id": "bio_controle_qualite",
+          "label": "Contrôle qualité scientifique",
+          "aliases": [
+            "CQ labo"
+          ],
+          "common_titles": [
+            "Analyste contrôle qualité",
+            "Responsable laboratoire CQ"
+          ]
+        },
+        {
+          "id": "bio_environnement_labo",
+          "label": "Analyses environnementales",
+          "aliases": [
+            "Labo environnement"
+          ],
+          "common_titles": [
+            "Technicien analyses eau / sols",
+            "Laborantin environnement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artisanat_metiers_manuels",
+      "label": "Artisanat et métiers manuels",
+      "aliases": [
+        "Artisanat",
+        "Métiers manuels",
+        "Artisanat (hors art)"
+      ],
+      "subcategories": [
+        {
+          "id": "art_btp_finitions",
+          "label": "Finitions et métiers du bâtiment (artisan)",
+          "aliases": [
+            "Artisan BTP"
+          ],
+          "common_titles": [
+            "Peintre",
+            "Carreleur",
+            "Plâtrier",
+            "Plombier",
+            "Serrurier"
+          ]
+        },
+        {
+          "id": "art_alimentaire",
+          "label": "Artisanat alimentaire",
+          "aliases": [
+            "Boulangerie",
+            "Boucherie"
+          ],
+          "common_titles": [
+            "Boulanger",
+            "Pâtissier (artisan)",
+            "Boucher",
+            "Charcutier",
+            "Traiteur"
+          ]
+        },
+        {
+          "id": "art_reparation",
+          "label": "Réparation et services techniques de proximité",
+          "aliases": [
+            "Réparation"
+          ],
+          "common_titles": [
+            "Réparateur GSM",
+            "Réparateur électroménager",
+            "Cordonnier",
+            "Tailleur"
+          ]
+        },
+        {
+          "id": "art_fabrication",
+          "label": "Fabrication artisanale",
+          "aliases": [
+            "Atelier"
+          ],
+          "common_titles": [
+            "Menuisier artisan",
+            "Forgeron",
+            "Tisserand",
+            "Potier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "religion_cultes_vie_associative",
+      "label": "Religion, cultes et vie associative",
+      "aliases": [
+        "Associations",
+        "Cultes",
+        "Activités associatives"
+      ],
+      "subcategories": [
+        {
+          "id": "assoc_ong_locale",
+          "label": "Associations et vie associative",
+          "aliases": [
+            "Association",
+            "ONG locale"
+          ],
+          "common_titles": [
+            "Coordinateur associatif",
+            "Secrétaire général d'association",
+            "Chargé de projets associatifs",
+            "Bénévole encadré / animateur associatif"
+          ]
+        },
+        {
+          "id": "assoc_cultes",
+          "label": "Cultes et aumônerie",
+          "aliases": [
+            "Religion"
+          ],
+          "common_titles": [
+            "Imam / prêtre / pasteur (selon contexte)",
+            "Aumônier",
+            "Responsable d'œuvre confessionnelle"
+          ]
+        }
+      ]
+    }
+  ]
+}

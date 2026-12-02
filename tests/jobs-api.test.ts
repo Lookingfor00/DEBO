@@ -43,9 +43,32 @@ describe("listJobs / getJob", () => {
     expect(parsed.searchParams.get("limit")).toBe("20");
     expect(parsed.searchParams.get("offset")).toBe("40");
     expect(parsed.searchParams.get("project")).toBeNull();
+    expect(parsed.searchParams.get("sort")).toBeNull();
     expect((init.headers as Record<string, string>).Authorization).toBe(
       "Bearer secret-key",
     );
+  });
+
+  it("listJobs sends one q per term when terms are given (OR on the API)", async () => {
+    const fetchMock = fetch as unknown as ReturnType<typeof vi.fn>;
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ items: [], total: 0 }), { status: 200 }),
+    );
+    const { listJobs } = await import("@/lib/api/jobs");
+    await listJobs({ q: "ignored", terms: [" react ", "", "java"] });
+    const [url] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(new URL(url).searchParams.getAll("q")).toEqual(["react", "java"]);
+  });
+
+  it("listJobs sends sort=added_at when requested", async () => {
+    const fetchMock = fetch as unknown as ReturnType<typeof vi.fn>;
+    fetchMock.mockResolvedValue(
+      new Response(JSON.stringify({ items: [], total: 0 }), { status: 200 }),
+    );
+    const { listJobs } = await import("@/lib/api/jobs");
+    await listJobs({ sort: "added_at" });
+    const [url] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(new URL(url).searchParams.get("sort")).toBe("added_at");
   });
 
   it("getJob fetches /{id} with Bearer", async () => {

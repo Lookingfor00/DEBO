@@ -6,5 +6,6 @@ export const favoritesItemFixture: JobListItemVm = {
   company: "Solinet",
   location: "Bamako",
   publishAt: "2026-02-01",
+  addedAt: null,
   href: "/jobs/fav-1",
 };

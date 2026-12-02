@@ -22,6 +22,21 @@ describe("JobListView", () => {
     expect(html).toContain("/jobs/abc");
     expect(html).toContain("Développeur");
     expect(html).toContain('action="/jobs"');
+    expect(html).toContain('name="sort"');
+    expect(html).toContain("Date d’ajout (scrapée)");
+  });
+
+  it("shows addedAt when sort is added_at", () => {
+    const html = renderToStaticMarkup(
+      createElement(JobListView, {
+        items: [jobListItemFixture],
+        total: 1,
+        filters: { ...jobListFiltersFixture, sort: "added_at" },
+        isError: false,
+        error: null,
+      }),
+    );
+    expect(html).toContain("2026-11-10T12:00:00Z");
   });
 
   it("paginates with /jobs offset links", () => {

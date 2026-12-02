@@ -64,6 +64,7 @@ describe("loadFavoritesPage", () => {
         company: "Acme",
         location: "Bamako",
         publishAt: "2026-01-01",
+        addedAt: null,
         href: "/jobs/a",
       },
     ]);

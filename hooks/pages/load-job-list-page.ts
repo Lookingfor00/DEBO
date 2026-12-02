@@ -1,6 +1,7 @@
 import { listFavoriteIds } from "@/lib/api/favorites";
 import { listJobs } from "@/lib/api/jobs";
 import type { JobListFilters } from "@/lib/api/types";
+import { parseJobsSort } from "@/lib/jobs-query-string";
 import { mapJobList, type JobListItemVm } from "@/lib/mappers/map-job-list";
 
 export type { JobListFilters };
@@ -45,6 +46,7 @@ export async function loadJobListPage(
     company: param(searchParams.company),
     location: param(searchParams.location),
     publishAfter: param(searchParams.publish_after),
+    sort: parseJobsSort(param(searchParams.sort)),
     limit: intParam(searchParams.limit, DEFAULT_LIMIT) || DEFAULT_LIMIT,
     offset: intParam(searchParams.offset, 0),
   };
@@ -55,6 +57,7 @@ export async function loadJobListPage(
       company: filters.company || null,
       location: filters.location || null,
       publishAfter: filters.publishAfter || null,
+      sort: filters.sort,
       limit: filters.limit,
       offset: filters.offset,
     });

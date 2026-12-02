@@ -10,6 +10,7 @@ const dto: PublicJobDto = {
   company: "Acme",
   location: "Paris",
   publish_at: "2026-01-01",
+  added_at: "2026-11-10T12:00:00Z",
   description_md: "body",
   external_id: "1",
   deadline: null,
@@ -23,6 +24,7 @@ describe("mapJobListItem", () => {
       company: "Acme",
       location: "Paris",
       publishAt: "2026-01-01",
+      addedAt: "2026-11-10T12:00:00Z",
       href: "/jobs/abc",
     });
   });

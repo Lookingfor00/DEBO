@@ -15,19 +15,11 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array {
   return output;
 }
 
-export type PushSubscribeViewProps = {
-  hasKeywords: boolean;
-};
-
-export function PushSubscribeView({ hasKeywords }: PushSubscribeViewProps) {
+export function PushSubscribeView() {
   const [status, setStatus] = useState<"idle" | "loading" | "on" | "error">(
     "idle",
   );
   const [message, setMessage] = useState<string | null>(null);
-
-  if (!hasKeywords) {
-    return null;
-  }
 
   async function enableNotifications() {
     setStatus("loading");
@@ -80,7 +72,7 @@ export function PushSubscribeView({ hasKeywords }: PushSubscribeViewProps) {
       }
 
       setStatus("on");
-      setMessage("Notifications activées pour vos mots-clés.");
+      setMessage("Notifications activées.");
     } catch {
       setStatus("error");
       setMessage(
@@ -92,8 +84,9 @@ export function PushSubscribeView({ hasKeywords }: PushSubscribeViewProps) {
   return (
     <div className="mt-6 max-w-xl rounded-md border border-border p-4">
       <p className="text-sm text-muted-foreground">
-        Recevez une notification navigateur lorsqu’une nouvelle offre correspond
-        à vos mots-clés.
+        Recevez une notification navigateur pour les nouvelles offres. Sans tag,
+        vous êtes notifié de toutes les nouvelles offres ; avec des tags, des
+        offres qui en contiennent au moins un.
       </p>
       <button
         type="button"

@@ -8,6 +8,7 @@ export const jobListItemFixture: JobListItemVm = {
   company: "Acme",
   location: "Paris",
   publishAt: "2026-01-01",
+  addedAt: "2026-11-10T12:00:00Z",
   href: "/jobs/abc",
 };
 
@@ -16,6 +17,7 @@ export const jobListFiltersFixture: JobListFilters = {
   company: "",
   location: "",
   publishAfter: "",
+  sort: "publish_at",
   limit: 20,
   offset: 0,
 };

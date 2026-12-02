@@ -1,10 +1,14 @@
 import { getAlertFilters } from "@/lib/api/alert-filters";
 import { listJobs } from "@/lib/api/jobs";
+import type { AlertFiltersDto } from "@/lib/api/types";
+import { mapAlertFiltersRow } from "@/lib/mappers/map-alert-filters";
 import { mapJobList, type JobListItemVm } from "@/lib/mappers/map-job-list";
+
+const PAGE_SIZE = 20;
 
 export type AlertsPageVm = {
   msisdn: string;
-  keywords: string;
+  filters: AlertFiltersDto;
   items: JobListItemVm[];
   total: number;
 };
@@ -15,30 +19,26 @@ export type AlertsPageState = {
   error: string | null;
 };
 
+/**
+ * Tags are optional: without tags the page lists the latest offers; with tags
+ * it lists offers matching ANY tag. Sector / experience are stored only
+ * (matching is deferred, see TB-026).
+ */
 export async function loadAlertsPage(
   phoneActivationId: string,
   msisdn: string,
 ): Promise<AlertsPageState> {
   try {
     const filters = await getAlertFilters(phoneActivationId);
-    const keywords = filters.keywords.trim();
-    if (!keywords) {
-      return {
-        data: {
-          msisdn,
-          keywords: "",
-          items: [],
-          total: 0,
-        },
-        isError: false,
-        error: null,
-      };
-    }
-    const result = await listJobs({ q: keywords, limit: 20 });
+    const result = await listJobs(
+      filters.keywords.length > 0
+        ? { terms: filters.keywords, limit: PAGE_SIZE }
+        : { limit: PAGE_SIZE },
+    );
     return {
       data: {
         msisdn,
-        keywords: filters.keywords,
+        filters,
         items: mapJobList(result.items),
         total: result.total,
       },
@@ -49,7 +49,7 @@ export async function loadAlertsPage(
     return {
       data: {
         msisdn,
-        keywords: "",
+        filters: mapAlertFiltersRow(null),
         items: [],
         total: 0,
       },

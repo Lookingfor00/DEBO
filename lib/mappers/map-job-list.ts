@@ -6,6 +6,7 @@ export type JobListItemVm = {
   company: string | null;
   location: string | null;
   publishAt: string | null;
+  addedAt: string | null;
   href: string;
 };
 
@@ -16,6 +17,7 @@ export function mapJobListItem(dto: PublicJobDto): JobListItemVm {
     company: dto.company,
     location: dto.location,
     publishAt: dto.publish_at,
+    addedAt: dto.added_at ?? null,
     href: `/jobs/${dto.id}`,
   };
 }

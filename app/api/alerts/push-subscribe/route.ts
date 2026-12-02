@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 
-import { getAlertFilters } from "@/lib/api/alert-filters";
 import { upsertPushSubscription } from "@/lib/api/push-subscriptions";
 import { getAlertsSession } from "@/lib/alerts/session";
 
@@ -12,11 +11,6 @@ export async function POST(request: Request) {
   const session = await getAlertsSession();
   if (!session) {
     return unauthorized();
-  }
-
-  const filters = await getAlertFilters(session.phoneActivationId);
-  if (!filters.keywords.trim()) {
-    return NextResponse.json({ error: "keywords_required" }, { status: 400 });
   }
 
   const body = (await request.json()) as {

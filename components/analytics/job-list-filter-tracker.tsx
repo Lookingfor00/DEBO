@@ -20,6 +20,8 @@ export function JobListFilterTracker({
     const company = String(data.get("company") ?? "").trim().slice(0, 100);
     const location = String(data.get("location") ?? "").trim().slice(0, 100);
     const publishAfter = String(data.get("publish_after") ?? "").trim();
+    const sortRaw = String(data.get("sort") ?? "").trim();
+    const sort = sortRaw === "added_at" ? "added_at" : "publish_at";
 
     track("list_filter", {
       has_q: q.length > 0,
@@ -29,6 +31,7 @@ export function JobListFilterTracker({
       company: company || undefined,
       location: location || undefined,
       publish_after: publishAfter || undefined,
+      sort,
     });
 
     if (q.length >= 2) {

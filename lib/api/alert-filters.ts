@@ -1,52 +1,51 @@
 import "server-only";
 
 import { createJobboardClient } from "@/lib/api/jobboard-client";
+import type { AlertFiltersDto } from "@/lib/api/types";
+import { mapAlertFiltersRow } from "@/lib/mappers/map-alert-filters";
 
-export type AlertFiltersDto = {
-  keywords: string;
-};
+export type { AlertFiltersDto } from "@/lib/api/types";
 
-type AlertFiltersRow = {
-  phone_activation_id: string;
-  keywords: string;
-};
-
-function emptyFilters(): AlertFiltersDto {
-  return { keywords: "" };
-}
+const FILTER_COLUMNS =
+  "keywords, keywords_list, experience_min, experience_max, sector_ids, subsector_ids";
 
 export async function getAlertFilters(
   phoneActivationId: string,
 ): Promise<AlertFiltersDto> {
   const id = phoneActivationId.trim();
   if (!id) {
-    return emptyFilters();
+    return mapAlertFiltersRow(null);
   }
   const supabase = createJobboardClient();
   const { data, error } = await supabase
     .from("alert_filters")
-    .select("keywords")
+    .select(FILTER_COLUMNS)
     .eq("phone_activation_id", id)
     .maybeSingle();
   if (error) {
     throw new Error(`alert_filters_get_failed:${error.message}`);
   }
-  if (!data) {
-    return emptyFilters();
-  }
-  return { keywords: String((data as { keywords: string }).keywords ?? "") };
+  return mapAlertFiltersRow(data);
 }
 
 export async function putAlertFilters(
   phoneActivationId: string,
-  keywords: string,
+  filters: AlertFiltersDto,
 ): Promise<AlertFiltersDto> {
   const id = phoneActivationId.trim();
   if (!id) {
     throw new Error("phone_activation_id_required");
   }
-  const normalized = keywords.trim();
   const supabase = createJobboardClient();
+  const values = {
+    // Legacy text column kept in sync for older readers.
+    keywords: filters.keywords.join(" "),
+    keywords_list: filters.keywords,
+    experience_min: filters.experience_min,
+    experience_max: filters.experience_max,
+    sector_ids: filters.sector_ids,
+    subsector_ids: filters.subsector_ids,
+  };
 
   const { data: existing, error: lookupError } = await supabase
     .from("alert_filters")
@@ -60,26 +59,19 @@ export async function putAlertFilters(
   if (existing) {
     const { error } = await supabase
       .from("alert_filters")
-      .update({
-        keywords: normalized,
-        updated_at: new Date().toISOString(),
-      })
+      .update({ ...values, updated_at: new Date().toISOString() })
       .eq("phone_activation_id", id);
     if (error) {
       throw new Error(`alert_filters_put_failed:${error.message}`);
     }
   } else {
-    const { error } = await supabase.from("alert_filters").insert({
-      phone_activation_id: id,
-      keywords: normalized,
-    } satisfies Partial<AlertFiltersRow> & {
-      phone_activation_id: string;
-      keywords: string;
-    });
+    const { error } = await supabase
+      .from("alert_filters")
+      .insert({ phone_activation_id: id, ...values });
     if (error) {
       throw new Error(`alert_filters_put_failed:${error.message}`);
     }
   }
 
-  return { keywords: normalized };
+  return filters;
 }

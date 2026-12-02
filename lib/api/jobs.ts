@@ -25,14 +25,23 @@ export async function listJobs(
 ): Promise<ListJobsResult> {
   const { baseUrl, key } = jobsApiConfig();
   const url = new URL(baseUrl);
-  const q = input.q?.trim();
-  if (q) url.searchParams.set("q", q);
+  const terms = (input.terms ?? []).map((t) => t.trim()).filter(Boolean);
+  if (terms.length > 0) {
+    for (const term of terms) url.searchParams.append("q", term);
+  } else {
+    const q = input.q?.trim();
+    if (q) url.searchParams.set("q", q);
+  }
   const company = input.company?.trim();
   if (company) url.searchParams.set("company", company);
   const location = input.location?.trim();
   if (location) url.searchParams.set("location", location);
   const publishAfter = input.publishAfter?.trim();
   if (publishAfter) url.searchParams.set("publish_after", publishAfter);
+  const sort = input.sort?.trim();
+  if (sort && sort !== "publish_at") {
+    url.searchParams.set("sort", sort);
+  }
   const limit = input.limit ?? DEFAULT_LIMIT;
   url.searchParams.set("limit", String(limit));
   const offset = input.offset ?? 0;

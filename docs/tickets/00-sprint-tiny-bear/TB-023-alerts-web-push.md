@@ -22,6 +22,8 @@ One MVP: subscribe UI + persistence + server dispatch for new keyword matches. P
 
 Wave 6 freeze had Web Push “hors V1”. Wave 7 amends: **browser Web Push in scope**; WhatsApp stays out. Identity remains phone + activation code (alerts session cookie), not Auth0. Matching = same keywords as TB-021 / `listJobs({ q })`.
 
+> **Amended by TB-024 (2026-12-02):** keywords are no longer required. No tag = push for every new offer (capped per subscriber per dispatch, remainder grouped “et N autres”); several tags are OR-ed. The `keywords_required` rejection and the “skips when no keywords” rule below are superseded.
+
 ## Change
 
 1. **SQL** (`docs/sql/010_…` or next free number): `jobboard.push_subscriptions` with `endpoint`, `p256dh`, `auth`, `phone_activation_id` (FK or stable id link to alerts activation), timestamps; optional dedupe cursor / last-notified helper columns as needed. RLS on; revoke all from `anon` / `authenticated`; grant insert/select/update/delete to `service_role` / `jobboard_app` like other alerts tables. No engine `public.items` writes.
@@ -40,7 +42,7 @@ Wave 6 freeze had Web Push “hors V1”. Wave 7 amends: **browser Web Push in s
 
 - Activated user with keywords can enable browser notifications from `/alerts`.
 - When a new matching job appears and dispatch runs, the browser shows a notification linking to the job or alerts page.
-- Without alerts session or without keywords, no subscription write / no push.
+- Without alerts session, no subscription write / no push. (Keywords no longer required — see TB-024.)
 - WhatsApp and native push are absent.
 
 ---

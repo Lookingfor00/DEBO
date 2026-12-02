@@ -20,6 +20,7 @@ Shared Supabase: [`../../../../SOLINET-SHARED-SUPABASE.md`](../../../../SOLINET-
 | **5** | TB-013, TB-014, TB-015, TB-016 | Landing notes, icons, CSS motion, then scroll reveal |
 | **6** | TB-017 → TB-021, then PI-011 → PI-013 | Alerts/codes + wallet invoice gate (DEBO); APK silence/toggle/invalidate (pay-sms). **Execution SoT for this wave.** Freeze: [context.md](./context.md) |
 | **7** | TB-022 → TB-023 | Public jobs `publish_at` sort (AI-scrapper); alerts Web Push MVP (DEBO). Freeze amend: [context.md](./context.md) |
+| **8** | TB-024 → TB-025 (TB-026 reserved) | Alerts: optional stacked tags, experience min/max, push without filter; sector choice (storage only). AI matching later |
 
 Cross-repo PI tickets live under `solinet-pay-sms-scrapper/docs/tickets/00-sprint-sms-pay/` but **run in the wave 6 order above**.
 
@@ -52,6 +53,9 @@ Cross-repo PI tickets live under `solinet-pay-sms-scrapper/docs/tickets/00-sprin
 | TB-021 | `/alerts` page | `done` | TB-019, TB-003 | DEBO | [TB-021-alerts-page.md](./TB-021-alerts-page.md) |
 | TB-022 | Sort public jobs by `publish_at` desc | `done` | TB-002 | AI-scrapper | [TB-022-jobs-sort-publish-at.md](./TB-022-jobs-sort-publish-at.md) |
 | TB-023 | Alerts Web Push MVP | `done` | TB-021 | DEBO | [TB-023-alerts-web-push.md](./TB-023-alerts-web-push.md) |
+| TB-024 | Alerts optional stacked tags, experience range, push without filter | `todo` | TB-021, TB-023 | DEBO + AI-scrapper | [TB-024-alerts-tags-experience.md](./TB-024-alerts-tags-experience.md) |
+| TB-025 | Alerts sector and sub-sector selection (storage only) | `todo` | TB-024 | DEBO | [TB-025-alerts-sector-selection.md](./TB-025-alerts-sector-selection.md) |
+| TB-026 | AI tagging + sector / experience matching (reserved) | `todo` | TB-024, TB-025 | AI-scrapper + DEBO | [TB-026-alerts-ai-tagging-matching.md](./TB-026-alerts-ai-tagging-matching.md) |
 | PI-011 | APK silence unparsed SMS notify | `done` | PI-005 | pay-sms | [PI-011](../../../../solinet-pay-sms-scrapper/docs/tickets/00-sprint-sms-pay/PI-011-silence-unparsed-notify.md) |
 | PI-012 | APK parse on/off toggle | `done` | PI-005 | pay-sms | [PI-012](../../../../solinet-pay-sms-scrapper/docs/tickets/00-sprint-sms-pay/PI-012-parse-toggle.md) |
 | PI-013 | APK invalidate activation code | `done` | TB-019, PI-011 | pay-sms | [PI-013](../../../../solinet-pay-sms-scrapper/docs/tickets/00-sprint-sms-pay/PI-013-invalidate-activation-code.md) |

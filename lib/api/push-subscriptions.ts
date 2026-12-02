@@ -1,6 +1,10 @@
 import "server-only";
 
 import { createJobboardClient } from "@/lib/api/jobboard-client";
+import {
+  mapAlertFiltersRow,
+  type AlertFiltersRow,
+} from "@/lib/mappers/map-alert-filters";
 
 export type PushSubscriptionRow = {
   id: string;
@@ -10,8 +14,9 @@ export type PushSubscriptionRow = {
   auth: string;
 };
 
-export type PushSubscriptionWithKeywords = PushSubscriptionRow & {
-  keywords: string;
+export type PushSubscriptionWithFilters = PushSubscriptionRow & {
+  /** Alert tags (OR). Empty = push every new offer. */
+  terms: string[];
 };
 
 export async function upsertPushSubscription(input: {
@@ -88,8 +93,8 @@ export async function deletePushSubscriptionById(id: string): Promise<void> {
   }
 }
 
-export async function listPushSubscriptionsWithKeywords(): Promise<
-  PushSubscriptionWithKeywords[]
+export async function listPushSubscriptionsWithFilters(): Promise<
+  PushSubscriptionWithFilters[]
 > {
   const supabase = createJobboardClient();
   const { data: subs, error: subsError } = await supabase
@@ -106,28 +111,25 @@ export async function listPushSubscriptionsWithKeywords(): Promise<
   const ids = [...new Set(rows.map((row) => row.phone_activation_id))];
   const { data: filters, error: filtersError } = await supabase
     .from("alert_filters")
-    .select("phone_activation_id, keywords")
+    .select("phone_activation_id, keywords, keywords_list")
     .in("phone_activation_id", ids);
 
   if (filtersError) {
     throw new Error(`alert_filters_list_failed:${filtersError.message}`);
   }
 
-  const keywordsByPhone = new Map<string, string>();
+  const termsByPhone = new Map<string, string[]>();
   for (const filter of filters ?? []) {
-    const phoneId = String(
-      (filter as { phone_activation_id: string }).phone_activation_id,
+    const row = filter as AlertFiltersRow & { phone_activation_id: string };
+    termsByPhone.set(
+      String(row.phone_activation_id),
+      mapAlertFiltersRow(row).keywords,
     );
-    const keywords = String(
-      (filter as { keywords: string }).keywords ?? "",
-    ).trim();
-    keywordsByPhone.set(phoneId, keywords);
   }
 
-  return rows
-    .map((row) => ({
-      ...row,
-      keywords: keywordsByPhone.get(row.phone_activation_id) ?? "",
-    }))
-    .filter((row) => row.keywords.length > 0);
+  // Subscribers without tags stay eligible: no filter = every new offer.
+  return rows.map((row) => ({
+    ...row,
+    terms: termsByPhone.get(row.phone_activation_id) ?? [],
+  }));
 }

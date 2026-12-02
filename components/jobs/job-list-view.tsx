@@ -94,6 +94,18 @@ export function JobListView({
               defaultValue={filters.publishAfter}
             />
           </Field>
+          <Field>
+            <FieldLabel htmlFor="sort">Trier par</FieldLabel>
+            <select
+              id="sort"
+              name="sort"
+              defaultValue={filters.sort}
+              className="border-input bg-background h-9 w-full rounded-md border px-3 text-sm"
+            >
+              <option value="publish_at">Date de publication</option>
+              <option value="added_at">Date d’ajout (scrapée)</option>
+            </select>
+          </Field>
           <button
             type="submit"
             className={cn("sm:col-span-2", buttonVariants())}
@@ -142,7 +154,13 @@ export function JobListView({
                     </TrackedAnchor>
                   </CardTitle>
                   <CardDescription>
-                    {[job.company, job.location, job.publishAt]
+                    {[
+                      job.company,
+                      job.location,
+                      filters.sort === "added_at"
+                        ? job.addedAt
+                        : job.publishAt,
+                    ]
                       .filter(Boolean)
                       .join(" · ")}
                   </CardDescription>
