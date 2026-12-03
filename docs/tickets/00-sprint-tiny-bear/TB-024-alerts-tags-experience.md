@@ -2,7 +2,8 @@
 
 | Field | Value |
 |-------|--------|
-| **Status** | `todo` |
+| **Status** | `done` |
+| **Commit** | `6ee600a` (DEBO `update-next`, with TB-025) |
 | **Depends on** | TB-021, TB-023, LB-006 |
 | **S refs** | S0, S1, S4, S6, S10, S12 |
 | **Suggested PR title** | `feat(jobboard): optional stacked alert tags, experience range, push without filter` |
@@ -45,10 +46,10 @@ Filter model + storage + `/alerts` UI + list loading + push dispatch. Sector / s
 
 ## Definition of Done
 
-- [ ] Change implemented as above
-- [ ] Acceptance checks pass
-- [ ] `00-INDEX.md` status updated for this ticket
-- [ ] SQL 012 applied on `ai-scrapper` (registry `planned` → `sql_applied`)
+- [x] Change implemented as above
+- [x] Acceptance checks pass (automated: map/load/push tests green). Pending manual check on `/alerts`: zero tags, two stacked tags, experience max below min blocked
+- [x] `00-INDEX.md` status updated for this ticket
+- [x] SQL 012 applied on `ai-scrapper` (columns verified in production)
 
 ## Out of scope
 

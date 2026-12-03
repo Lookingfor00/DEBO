@@ -2,7 +2,8 @@
 
 | Field | Value |
 |-------|--------|
-| **Status** | `todo` |
+| **Status** | `done` |
+| **Commit** | `6ee600a` (DEBO `update-next`, with TB-024) |
 | **Depends on** | TB-024 |
 | **S refs** | S0, S4, S10, S12 |
 | **Suggested PR title** | `feat(jobboard): choose job sectors and sub-sectors on alerts` |
@@ -39,9 +40,9 @@ Source list: [`../../alerts/job-categories-taxonomy-v0.json`](../../alerts/job-c
 
 ## Definition of Done
 
-- [ ] Change implemented as above
-- [ ] Acceptance checks pass
-- [ ] `00-INDEX.md` status updated for this ticket
+- [x] Change implemented as above
+- [x] Acceptance checks pass (automated: sector-selection and job-taxonomy tests green). Pending manual check on `/alerts`: sub-sectors reveal and persist after reload
+- [x] `00-INDEX.md` status updated for this ticket
 
 ## Out of scope
 

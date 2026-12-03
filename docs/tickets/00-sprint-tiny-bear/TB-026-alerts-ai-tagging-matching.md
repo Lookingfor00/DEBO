@@ -2,7 +2,7 @@
 
 | Field | Value |
 |-------|--------|
-| **Status** | `todo` |
+| **Status** | `done` |
 | **Depends on** | TB-024, TB-025 |
 | **S refs** | S1, S6, S12 |
 | **Suggested PR title** | `docs(tickets): AI classification umbrella (TB-026)` |
@@ -52,8 +52,8 @@ None in this ticket itself; see the slices above. DEBO touches are limited to CL
 
 ## Definition of Done
 
-- [ ] CL-001 to CL-005 done and deployed (CL-005 code done, awaiting deploy: admin, worker, DEBO)
-- [ ] `00-INDEX.md` status updated for this ticket
+- [x] CL-001 to CL-005 done and deployed (admin, worker, DEBO deployed; 26 offers classified in production)
+- [x] `00-INDEX.md` status updated for this ticket
 
 ## Out of scope
 
