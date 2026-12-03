@@ -42,6 +42,7 @@ export async function listJobs(
   if (sort && sort !== "publish_at") {
     url.searchParams.set("sort", sort);
   }
+  if (input.pushReady) url.searchParams.set("push_ready", "1");
   const limit = input.limit ?? DEFAULT_LIMIT;
   url.searchParams.set("limit", String(limit));
   const offset = input.offset ?? 0;

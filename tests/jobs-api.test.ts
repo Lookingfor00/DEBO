@@ -71,6 +71,20 @@ describe("listJobs / getJob", () => {
     expect(new URL(url).searchParams.get("sort")).toBe("added_at");
   });
 
+  it("listJobs sends push_ready=1 only when pushReady is set", async () => {
+    const fetchMock = fetch as unknown as ReturnType<typeof vi.fn>;
+    fetchMock.mockImplementation(async () =>
+      new Response(JSON.stringify({ items: [], total: 0 }), { status: 200 }),
+    );
+    const { listJobs } = await import("@/lib/api/jobs");
+    await listJobs({ pushReady: true });
+    await listJobs({});
+    const [first] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const [second] = fetchMock.mock.calls[1] as [string, RequestInit];
+    expect(new URL(first).searchParams.get("push_ready")).toBe("1");
+    expect(new URL(second).searchParams.get("push_ready")).toBeNull();
+  });
+
   it("getJob fetches /{id} with Bearer", async () => {
     const fetchMock = fetch as unknown as ReturnType<typeof vi.fn>;
     fetchMock.mockResolvedValue(

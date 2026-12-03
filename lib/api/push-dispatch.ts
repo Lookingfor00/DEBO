@@ -39,11 +39,12 @@ export async function runPushDispatch(): Promise<PushDispatchResult> {
 
   for (const sub of subscriptions) {
     scanned += 1;
-    // No tag = every new offer; tags are OR-ed.
+    // No tag = every new offer; tags are OR-ed. pushReady (CL-005): only offers
+    // whose AI classification is finished, so the push never goes out too early.
     const result = await listJobs(
       sub.terms.length > 0
-        ? { terms: sub.terms, limit: JOBS_PER_SUBSCRIBER }
-        : { limit: JOBS_PER_SUBSCRIBER },
+        ? { terms: sub.terms, limit: JOBS_PER_SUBSCRIBER, pushReady: true }
+        : { limit: JOBS_PER_SUBSCRIBER, pushReady: true },
     );
 
     const unsent: PublicJobDto[] = [];

@@ -97,6 +97,7 @@ describe("runPushDispatch", () => {
     expect(listJobs).toHaveBeenCalledWith({
       terms: ["react", "java"],
       limit: 20,
+      pushReady: true,
     });
   });
 
@@ -105,7 +106,7 @@ describe("runPushDispatch", () => {
     listJobs.mockResolvedValue({ items: [job("job-1")], total: 1 });
     const { runPushDispatch } = await import("@/lib/api/push-dispatch");
     const result = await runPushDispatch();
-    expect(listJobs).toHaveBeenCalledWith({ limit: 20 });
+    expect(listJobs).toHaveBeenCalledWith({ limit: 20, pushReady: true });
     expect(sendJobAlert).toHaveBeenCalledTimes(1);
     expect(markPushSent).toHaveBeenCalledWith("sub-1", "job-1");
     expect(result).toEqual({ scanned: 1, sent: 1, skipped: 0, errors: 0 });

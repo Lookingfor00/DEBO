@@ -52,7 +52,7 @@ None in this ticket itself; see the slices above. DEBO touches are limited to CL
 
 ## Definition of Done
 
-- [ ] CL-001 to CL-005 done and deployed
+- [ ] CL-001 to CL-005 done and deployed (CL-005 code done, awaiting deploy: admin, worker, DEBO)
 - [ ] `00-INDEX.md` status updated for this ticket
 
 ## Out of scope

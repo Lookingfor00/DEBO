@@ -60,4 +60,4 @@ WhatsApp delivery, FCM / native apps, admin blast UI, Auth0-gated push, changing
 
 ## Auto-trigger (post-ship)
 
-After a **jobs** scrape with `upserted > 0`, the AI-scrapper worker POSTs this dispatch route (env `DEBO_PUSH_DISPATCH_URL` + `DEBO_PUSH_DISPATCH_SECRET` on the VPS). No Vercel cron.
+After a classification pass that released at least one offer (CL-005; no longer right after the scrape upsert), the AI-scrapper worker POSTs this dispatch route (env `DEBO_PUSH_DISPATCH_URL` + `DEBO_PUSH_DISPATCH_SECRET` on the VPS). The dispatch lists offers with `push_ready=1` only. No Vercel cron.

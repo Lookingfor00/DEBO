@@ -31,6 +31,8 @@ export type ListJobsInput = {
   location?: string | null;
   publishAfter?: string | null;
   sort?: JobsSort | null;
+  /** CL-005: only offers whose AI classification is done (or given up). */
+  pushReady?: boolean;
   limit?: number;
   offset?: number;
 };
