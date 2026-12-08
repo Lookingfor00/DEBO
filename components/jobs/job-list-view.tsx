@@ -37,6 +37,19 @@ export type JobListViewProps = {
   savedIds?: string[];
 };
 
+/** Stable day label from ISO / YYYY-MM-DD (avoids timezone flapping in tests). */
+function formatJobDay(iso: string | null): string | null {
+  if (!iso) {
+    return null;
+  }
+  const day = iso.slice(0, 10);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day);
+  if (!match) {
+    return iso;
+  }
+  return `${match[3]}/${match[2]}/${match[1]}`;
+}
+
 export function JobListView({
   items,
   total,
@@ -102,8 +115,8 @@ export function JobListView({
               defaultValue={filters.sort}
               className="border-input bg-background h-9 w-full rounded-md border px-3 text-sm"
             >
+              <option value="added_at">Date d’ajout</option>
               <option value="publish_at">Date de publication</option>
-              <option value="added_at">Date d’ajout (scrapée)</option>
             </select>
           </Field>
           <button
@@ -157,9 +170,11 @@ export function JobListView({
                     {[
                       job.company,
                       job.location,
-                      filters.sort === "added_at"
-                        ? job.addedAt
-                        : job.publishAt,
+                      filters.sort === "publish_at"
+                        ? formatJobDay(job.publishAt)
+                        : job.addedAt
+                          ? `Date d’ajout ${formatJobDay(job.addedAt)}`
+                          : null,
                     ]
                       .filter(Boolean)
                       .join(" · ")}

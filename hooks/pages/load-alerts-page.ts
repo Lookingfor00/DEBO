@@ -32,8 +32,8 @@ export async function loadAlertsPage(
     const filters = await getAlertFilters(phoneActivationId);
     const result = await listJobs(
       filters.keywords.length > 0
-        ? { terms: filters.keywords, limit: PAGE_SIZE }
-        : { limit: PAGE_SIZE },
+        ? { terms: filters.keywords, limit: PAGE_SIZE, sort: "added_at" }
+        : { limit: PAGE_SIZE, sort: "added_at" },
     );
     return {
       data: {

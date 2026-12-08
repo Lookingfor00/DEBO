@@ -7,7 +7,7 @@ export const alertsMatchedJobsFixture: JobListItemVm[] = [
     company: "Solinet",
     location: "Bamako",
     publishAt: "2026-10-01T00:00:00.000Z",
-    addedAt: null,
+    addedAt: "2026-10-02T12:00:00.000Z",
     href: "/jobs/job-1",
   },
 ];

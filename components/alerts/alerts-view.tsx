@@ -35,15 +35,16 @@ export type AlertsViewProps = {
   saved?: boolean;
 };
 
-function formatPublishAt(iso: string | null): string {
+function formatJobDay(iso: string | null): string {
   if (!iso) {
     return "—";
   }
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) {
+  const day = iso.slice(0, 10);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day);
+  if (!match) {
     return iso;
   }
-  return date.toLocaleDateString("fr-FR");
+  return `${match[3]}/${match[2]}/${match[1]}`;
 }
 
 export function AlertsView({
@@ -182,7 +183,7 @@ export function AlertsView({
                     </CardHeader>
                     <CardContent>
                       <p className="text-sm text-muted-foreground">
-                        Publié le {formatPublishAt(job.publishAt)}
+                        Date d’ajout {formatJobDay(job.addedAt)}
                       </p>
                     </CardContent>
                   </Card>

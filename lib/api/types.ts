@@ -1,5 +1,15 @@
 export type JobsSort = "publish_at" | "added_at";
 
+/** AI tags from the public jobs API (only when the offer is classified). */
+export type PublicJobClassificationDto = {
+  sector_ids: string[];
+  subsector_ids: string[];
+  skills: string[];
+  experience_min: number | null;
+  experience_max: number | null;
+  education_level: string | null;
+};
+
 export type PublicJobDto = {
   id: string;
   source_url: string | null;
@@ -12,6 +22,7 @@ export type PublicJobDto = {
   description_md: string | null;
   external_id: string | null;
   deadline: string | null;
+  classification?: PublicJobClassificationDto | null;
 };
 
 /** Alert filters stored per activated phone (tags OR-ed, all optional). */

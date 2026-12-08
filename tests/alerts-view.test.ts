@@ -59,6 +59,9 @@ describe("AlertsView", () => {
     expect(html).not.toContain("Ajoutez des mots-clés");
     expect(html).toContain("Développeur React");
     expect(html).toContain('href="/jobs/job-1"');
+    expect(html).toContain("Date d’ajout");
+    expect(html).toContain("02/10/2026");
+    expect(html).not.toContain("Publié le");
     expect(html).not.toContain('action="/api/alerts/activate"');
   });
 

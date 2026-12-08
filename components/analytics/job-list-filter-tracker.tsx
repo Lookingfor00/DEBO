@@ -21,7 +21,7 @@ export function JobListFilterTracker({
     const location = String(data.get("location") ?? "").trim().slice(0, 100);
     const publishAfter = String(data.get("publish_after") ?? "").trim();
     const sortRaw = String(data.get("sort") ?? "").trim();
-    const sort = sortRaw === "added_at" ? "added_at" : "publish_at";
+    const sort = sortRaw === "publish_at" ? "publish_at" : "added_at";
 
     track("list_filter", {
       has_q: q.length > 0,

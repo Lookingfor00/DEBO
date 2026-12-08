@@ -63,6 +63,23 @@ export function isValidSubsector(id: string): boolean {
   return sectorBySubsector.has(id);
 }
 
+const sectorLabelById = new Map(categories.map((c) => [c.id, c.label]));
+const subsectorLabelById = new Map(
+  categories.flatMap((c) =>
+    c.subcategories.map((s) => [s.id, s.label] as [string, string]),
+  ),
+);
+
+/** French label for a sector id, or the raw id when unknown. */
+export function labelForSector(id: string): string {
+  return sectorLabelById.get(id) ?? id;
+}
+
+/** French label for a sub-sector id, or the raw id when unknown. */
+export function labelForSubsector(id: string): string {
+  return subsectorLabelById.get(id) ?? id;
+}
+
 /** Server-side check: known ids, each sub-sector under a selected sector, size caps. */
 export function validateSectorSelection(
   selectedSectorIds: string[],

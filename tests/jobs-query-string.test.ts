@@ -11,9 +11,15 @@ describe("jobListQueryString", () => {
     ).toBe("/jobs?q=dev&offset=20");
   });
 
-  it("includes sort=added_at when not default", () => {
+  it("includes sort=publish_at when not default", () => {
+    expect(
+      jobListQueryString({ ...jobListFiltersFixture, sort: "publish_at" }),
+    ).toBe("/jobs?sort=publish_at");
+  });
+
+  it("omits sort when default added_at", () => {
     expect(
       jobListQueryString({ ...jobListFiltersFixture, sort: "added_at" }),
-    ).toBe("/jobs?sort=added_at");
+    ).toBe("/jobs");
   });
 });

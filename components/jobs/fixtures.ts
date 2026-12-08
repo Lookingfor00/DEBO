@@ -17,7 +17,7 @@ export const jobListFiltersFixture: JobListFilters = {
   company: "",
   location: "",
   publishAfter: "",
-  sort: "publish_at",
+  sort: "added_at",
   limit: 20,
   offset: 0,
 };
@@ -30,4 +30,12 @@ export const jobDetailFixture: JobDetailVm = {
   publishAt: "2026-01-01",
   sourceUrl: "https://ex.com/1",
   descriptionMd: "## Mission\n\nBuild things.\n\n<script>alert(1)</script>",
+  classification: {
+    sectors: [{ id: "informatique", label: "Informatique" }],
+    subsectors: [{ id: "it_dev_logiciel", label: "Développement logiciel" }],
+    skills: ["TypeScript", "React"],
+    experienceMin: 2,
+    experienceMax: 5,
+    educationLevel: "bac+3",
+  },
 };

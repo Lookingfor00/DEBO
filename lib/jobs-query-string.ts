@@ -1,7 +1,7 @@
 import type { JobListFilters, JobsSort } from "@/lib/api/types";
 
 export function parseJobsSort(raw: string): JobsSort {
-  return raw.trim().toLowerCase() === "added_at" ? "added_at" : "publish_at";
+  return raw.trim().toLowerCase() === "publish_at" ? "publish_at" : "added_at";
 }
 
 export function jobListQueryString(
@@ -13,7 +13,7 @@ export function jobListQueryString(
   if (filters.company) params.set("company", filters.company);
   if (filters.location) params.set("location", filters.location);
   if (filters.publishAfter) params.set("publish_after", filters.publishAfter);
-  if (filters.sort && filters.sort !== "publish_at") {
+  if (filters.sort && filters.sort !== "added_at") {
     params.set("sort", filters.sort);
   }
   if (filters.limit !== 20) params.set("limit", String(filters.limit));

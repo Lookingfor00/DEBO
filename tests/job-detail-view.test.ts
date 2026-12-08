@@ -22,4 +22,26 @@ describe("JobDetailView", () => {
     );
     expect(html).toContain('href="/jobs"');
   });
+
+  it("renders classification tags when present", () => {
+    const html = renderToStaticMarkup(
+      createElement(JobDetailView, { job: jobDetailFixture }),
+    );
+    expect(html).toContain("Tags");
+    expect(html).toContain("Informatique");
+    expect(html).toContain("Développement logiciel");
+    expect(html).toContain("TypeScript");
+    expect(html).toContain("React");
+    expect(html).toContain("bac+3");
+  });
+
+  it("hides the tags section when classification is missing", () => {
+    const html = renderToStaticMarkup(
+      createElement(JobDetailView, {
+        job: { ...jobDetailFixture, classification: null },
+      }),
+    );
+    expect(html).not.toContain(">Tags<");
+    expect(html).not.toContain("TypeScript");
+  });
 });

@@ -38,10 +38,8 @@ export async function listJobs(
   if (location) url.searchParams.set("location", location);
   const publishAfter = input.publishAfter?.trim();
   if (publishAfter) url.searchParams.set("publish_after", publishAfter);
-  const sort = input.sort?.trim();
-  if (sort && sort !== "publish_at") {
-    url.searchParams.set("sort", sort);
-  }
+  const sort = input.sort?.trim() === "publish_at" ? "publish_at" : "added_at";
+  url.searchParams.set("sort", sort);
   if (input.pushReady) url.searchParams.set("push_ready", "1");
   const limit = input.limit ?? DEFAULT_LIMIT;
   url.searchParams.set("limit", String(limit));

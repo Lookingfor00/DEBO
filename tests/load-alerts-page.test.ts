@@ -42,7 +42,7 @@ describe("loadAlertsPage", () => {
     listJobs.mockResolvedValue({ items: [jobDto], total: 12 });
     const { loadAlertsPage } = await import("@/hooks/pages/load-alerts-page");
     const state = await loadAlertsPage("phone-1", "22372148718");
-    expect(listJobs).toHaveBeenCalledWith({ limit: 20 });
+    expect(listJobs).toHaveBeenCalledWith({ limit: 20, sort: "added_at" });
     expect(state.isError).toBe(false);
     expect(state.data.filters.keywords).toEqual([]);
     expect(state.data.items[0]?.href).toBe("/jobs/job-1");
@@ -60,6 +60,7 @@ describe("loadAlertsPage", () => {
     expect(listJobs).toHaveBeenCalledWith({
       terms: ["react", "bamako"],
       limit: 20,
+      sort: "added_at",
     });
     const call = listJobs.mock.calls[0]?.[0] as Record<string, unknown>;
     expect(call).not.toHaveProperty("project");
@@ -77,7 +78,7 @@ describe("loadAlertsPage", () => {
     listJobs.mockResolvedValue({ items: [], total: 0 });
     const { loadAlertsPage } = await import("@/hooks/pages/load-alerts-page");
     const state = await loadAlertsPage("phone-1", "22372148718");
-    expect(listJobs).toHaveBeenCalledWith({ limit: 20 });
+    expect(listJobs).toHaveBeenCalledWith({ limit: 20, sort: "added_at" });
     expect(state.data.filters.sector_ids).toEqual(["sante"]);
     expect(state.data.filters.experience_min).toBe(2);
   });
