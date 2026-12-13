@@ -7,11 +7,13 @@ import { track } from "@/lib/analytics/track";
 type JobListFilterTrackerProps = {
   children: ReactNode;
   className?: string;
+  action?: string;
 };
 
 export function JobListFilterTracker({
   children,
   className,
+  action = "/jobs",
 }: JobListFilterTrackerProps) {
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     const form = event.currentTarget;
@@ -43,7 +45,7 @@ export function JobListFilterTracker({
   }
 
   return (
-    <form method="get" action="/jobs" className={className} onSubmit={onSubmit}>
+    <form method="get" action={action} className={className} onSubmit={onSubmit}>
       {children}
     </form>
   );

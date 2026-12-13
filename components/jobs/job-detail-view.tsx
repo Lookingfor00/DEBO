@@ -17,11 +17,13 @@ import type {
   JobDetailClassificationVm,
   JobDetailVm,
 } from "@/lib/mappers/map-job-detail";
+import { withPrefix } from "@/lib/site-paths";
 
 export type JobDetailViewProps = {
   job: JobDetailVm;
   isAuthenticated?: boolean;
   isSaved?: boolean;
+  basePath?: string;
 };
 
 function formatExperienceRange(
@@ -109,13 +111,14 @@ export function JobDetailView({
   job,
   isAuthenticated = false,
   isSaved = false,
+  basePath = "",
 }: JobDetailViewProps) {
   return (
     <main className="mx-auto max-w-3xl px-6 py-12">
       <JobViewTracker itemId={job.id} />
       <p>
         <TrackedAnchor
-          href="/jobs"
+          href={withPrefix(basePath, "/jobs")}
           ctaId="job_detail_back"
           location="job_detail"
           className={buttonVariants({ variant: "link" })}

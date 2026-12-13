@@ -9,17 +9,27 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { withPrefix } from "@/lib/site-paths";
 
 export type SiteHeaderViewProps = {
   isAuthenticated: boolean;
   displayName: string | null;
+  basePath?: string;
+  switchHref?: string | null;
+  switchLabel?: string | null;
 };
 
-function NavLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
+function NavLinks({
+  isAuthenticated,
+  basePath,
+}: {
+  isAuthenticated: boolean;
+  basePath: string;
+}) {
   return (
     <>
       <TrackedAnchor
-        href="/"
+        href={withPrefix(basePath, "/")}
         ctaId="nav_home"
         location="header"
         eventName="nav_click"
@@ -28,7 +38,7 @@ function NavLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
         Accueil
       </TrackedAnchor>
       <TrackedAnchor
-        href="/jobs"
+        href={withPrefix(basePath, "/jobs")}
         ctaId="nav_jobs"
         location="header"
         eventName="nav_click"
@@ -38,7 +48,7 @@ function NavLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
       </TrackedAnchor>
       {isAuthenticated ? (
         <TrackedAnchor
-          href="/favorites"
+          href={withPrefix(basePath, "/favorites")}
           ctaId="nav_favorites"
           location="header"
           eventName="nav_click"
@@ -48,7 +58,7 @@ function NavLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
         </TrackedAnchor>
       ) : null}
       <TrackedAnchor
-        href="/alerts"
+        href={withPrefix(basePath, "/alerts")}
         ctaId="nav_alerts"
         location="header"
         eventName="nav_click"
@@ -57,7 +67,7 @@ function NavLinks({ isAuthenticated }: { isAuthenticated: boolean }) {
         Alertes
       </TrackedAnchor>
       <TrackedAnchor
-        href="/pay"
+        href={withPrefix(basePath, "/pay")}
         ctaId="nav_pay"
         location="header"
         eventName="nav_click"
@@ -99,12 +109,15 @@ function AuthControl({
 export function SiteHeaderView({
   isAuthenticated,
   displayName,
+  basePath = "",
+  switchHref = null,
+  switchLabel = null,
 }: SiteHeaderViewProps) {
   return (
     <header className="bg-primary text-primary-foreground">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-2">
         <TrackedAnchor
-          href="/"
+          href={withPrefix(basePath, "/")}
           ctaId="nav_logo"
           location="header"
           eventName="nav_click"
@@ -114,7 +127,12 @@ export function SiteHeaderView({
           <span className="font-heading text-xl font-medium">Debo</span>
         </TrackedAnchor>
         <nav className="hidden items-center gap-6 md:flex">
-          <NavLinks isAuthenticated={isAuthenticated} />
+          <NavLinks isAuthenticated={isAuthenticated} basePath={basePath} />
+          {switchHref && switchLabel ? (
+            <a href={switchHref} className="text-sm font-medium underline">
+              {switchLabel}
+            </a>
+          ) : null}
           <AuthControl
             isAuthenticated={isAuthenticated}
             displayName={displayName}
@@ -138,7 +156,12 @@ export function SiteHeaderView({
               <SheetTitle className="text-primary-foreground">Menu</SheetTitle>
             </SheetHeader>
             <div className="flex flex-col gap-4 px-4">
-              <NavLinks isAuthenticated={isAuthenticated} />
+              <NavLinks isAuthenticated={isAuthenticated} basePath={basePath} />
+              {switchHref && switchLabel ? (
+                <a href={switchHref} className="text-sm font-medium underline">
+                  {switchLabel}
+                </a>
+              ) : null}
               <AuthControl
                 isAuthenticated={isAuthenticated}
                 displayName={displayName}

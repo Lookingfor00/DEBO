@@ -45,6 +45,7 @@ import {
   landingTeamTitle,
 } from "@/components/home/fixtures";
 import { LandingReveal } from "@/components/home/landing-reveal";
+import { withPrefix } from "@/lib/site-paths";
 import {
   LandingStaggerGrid,
   LandingStaggerItem,
@@ -68,6 +69,7 @@ export type LandingViewProps = {
   /** LB-010: when false, hide WhatsApp CTA/copy and use /alerts wording. */
   whatsappCopyEnabled?: boolean;
   plans: PayPlanVm[];
+  basePath?: string;
 };
 
 const landingIconMap: Record<LandingIconKey, LucideIcon> = {
@@ -170,7 +172,9 @@ export function LandingView({
   whatsappChannelUrl,
   whatsappCopyEnabled = false,
   plans,
+  basePath = "",
 }: LandingViewProps) {
+  const path = (href: string) => withPrefix(basePath, href);
   const steps = whatsappCopyEnabled
     ? landingStepsFixture
     : landingStepsAlertsFixture;
@@ -209,7 +213,7 @@ export function LandingView({
           <p className="max-w-xl text-primary-foreground/90">{heroLead}</p>
           <div className="flex flex-wrap gap-3">
             <TrackedAnchor
-              href="/jobs"
+              href={path("/jobs")}
               ctaId="landing_hero_jobs"
               location="landing_hero"
               className={cn(
@@ -225,7 +229,7 @@ export function LandingView({
             </TrackedAnchor>
             {!whatsappCopyEnabled ? (
               <TrackedAnchor
-                href="/alerts"
+                href={path("/alerts")}
                 ctaId="landing_hero_alerts"
                 location="landing_hero"
                 className={cn(
@@ -246,7 +250,7 @@ export function LandingView({
               </TrackedAnchor>
             ) : null}
             <TrackedAnchor
-              href="/pay"
+              href={path("/pay")}
               ctaId="landing_hero_pay"
               location="landing_hero"
               className={cn(
@@ -296,7 +300,7 @@ export function LandingView({
                 {item.step === 1 ? (
                   <CardContent className="flex flex-wrap gap-2">
                     <TrackedAnchor
-                      href="/jobs"
+                      href={path("/jobs")}
                       ctaId="landing_step1_jobs"
                       location="landing_steps"
                       className={cn(
@@ -311,7 +315,7 @@ export function LandingView({
                     </TrackedAnchor>
                     {!whatsappCopyEnabled ? (
                       <TrackedAnchor
-                        href="/alerts"
+                        href={path("/alerts")}
                         ctaId="landing_step1_alerts"
                         location="landing_steps"
                         className={cn(
@@ -344,7 +348,7 @@ export function LandingView({
                 {item.step === 2 ? (
                   <CardContent>
                     <TrackedAnchor
-                      href="/pay"
+                      href={path("/pay")}
                       ctaId="landing_step2_pay"
                       location="landing_steps"
                       className={cn(
@@ -466,7 +470,7 @@ export function LandingView({
           <p className="mt-4 max-w-3xl text-muted-foreground">
             {landingGuaranteeBodyBefore}{" "}
             <TrackedAnchor
-              href="/remboursement"
+              href={path("/remboursement")}
               ctaId="landing_guarantee_refund"
               location="landing_guarantee"
               className="font-medium text-primary underline underline-offset-4"
@@ -518,7 +522,7 @@ export function LandingView({
             </p>
             <div className="mt-8">
               <TrackedAnchor
-                href="/pay"
+                href={path("/pay")}
                 ctaId="landing_plan_pay"
                 location="landing_plan"
                 className={cn(buttonVariants({ size: "lg" }), ctaHoverMotion)}

@@ -128,3 +128,25 @@
     @apply font-sans;
     }
 }
+
+[data-theme="v2"] {
+  --background: #f7f9f7;
+  --foreground: #102f2e;
+  --card: #ffffff;
+  --card-foreground: #102f2e;
+  --popover: #ffffff;
+  --popover-foreground: #102f2e;
+  --primary: #006654;
+  --primary-foreground: #f7f9f7;
+  --secondary: #fff4df;
+  --secondary-foreground: #102f2e;
+  --muted: #eef3f1;
+  --muted-foreground: #3d5a56;
+  --accent: #fff4df;
+  --accent-foreground: #102f2e;
+  --border: #d9e3df;
+  --input: #a5b8b2;
+  --ring: #006654;
+  --font-heading: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}

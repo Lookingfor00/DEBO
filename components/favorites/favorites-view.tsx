@@ -15,12 +15,14 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import type { JobListItemVm } from "@/lib/mappers/map-job-list";
+import { withPrefix } from "@/lib/site-paths";
 
 export type FavoritesViewProps = {
   isAuthenticated: boolean;
   items: JobListItemVm[];
   isError: boolean;
   error: string | null;
+  basePath?: string;
 };
 
 export function FavoritesView({
@@ -28,6 +30,7 @@ export function FavoritesView({
   items,
   isError,
   error,
+  basePath = "",
 }: FavoritesViewProps) {
   return (
     <main className="mx-auto max-w-5xl px-6 py-12">
@@ -57,7 +60,7 @@ export function FavoritesView({
         <p className="mt-8 text-destructive">
           {error ?? "Erreur de chargement."}{" "}
           <a
-            href="/favorites"
+            href={withPrefix(basePath, "/favorites")}
             className={buttonVariants({ variant: "link" })}
           >
             Réessayer

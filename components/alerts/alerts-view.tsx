@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import type { SectorOption } from "@/lib/alerts/job-taxonomy";
 import type { AlertFiltersDto } from "@/lib/api/types";
 import type { JobListItemVm } from "@/lib/mappers/map-job-list";
+import { withPrefix } from "@/lib/site-paths";
 
 export type AlertsViewProps = {
   isActivated: boolean;
@@ -33,6 +34,7 @@ export type AlertsViewProps = {
   /** Sector → sub-sector choices (labels only), built server-side from the taxonomy. */
   sectorOptions?: SectorOption[];
   saved?: boolean;
+  basePath?: string;
 };
 
 function formatJobDay(iso: string | null): string {
@@ -59,6 +61,7 @@ export function AlertsView({
   filtersError = null,
   sectorOptions = [],
   saved = false,
+  basePath = "",
 }: AlertsViewProps) {
   const hasTags = filters.keywords.length > 0;
 
@@ -127,7 +130,7 @@ export function AlertsView({
       {isError ? (
         <p className="mt-6 text-destructive">
           {error ?? "Erreur de chargement."}{" "}
-          <a href="/alerts" className="underline">
+          <a href={withPrefix(basePath, "/alerts")} className="underline">
             Réessayer
           </a>
         </p>

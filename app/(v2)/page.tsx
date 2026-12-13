@@ -1,18 +1,14 @@
-import { LandingView } from "@/components/home/landing-view";
-import { getWhatsappCopyEnabled } from "@/lib/api/app-settings";
+import { V2LandingView } from "@/components/v2/v2-landing-view";
+import { listJobs } from "@/lib/api/jobs";
 import { listEnabledPlans } from "@/lib/api/plans";
+import { mapJobList } from "@/lib/mappers/map-job-list";
 import type { PayPlanVm } from "@/lib/mappers/map-pay-page";
 
 const DEFAULT_FORMSPREE_URL = "https://formspree.io/f/xzblkrvw";
-const DEFAULT_WHATSAPP_CHANNEL_URL = "https://wa.me/22374469859";
 
 export default async function HomePage() {
   const formspreeUrl =
     process.env.NEXT_PUBLIC_FORMSPREE_URL?.trim() || DEFAULT_FORMSPREE_URL;
-  const whatsappChannelUrl =
-    process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL?.trim() ||
-    DEFAULT_WHATSAPP_CHANNEL_URL;
-  const whatsappCopyEnabled = await getWhatsappCopyEnabled().catch(() => false);
 
   let plans: PayPlanVm[] = [];
   try {
@@ -28,12 +24,19 @@ export default async function HomePage() {
     plans = [];
   }
 
+  let latestJobs = mapJobList([]);
+  try {
+    const result = await listJobs({ sort: "added_at", limit: 3 });
+    latestJobs = mapJobList(result.items);
+  } catch {
+    latestJobs = [];
+  }
+
   return (
-    <LandingView
-      formspreeUrl={formspreeUrl}
-      whatsappChannelUrl={whatsappChannelUrl}
-      whatsappCopyEnabled={whatsappCopyEnabled}
+    <V2LandingView
+      latestJobs={latestJobs}
       plans={plans}
+      formspreeUrl={formspreeUrl}
     />
   );
 }

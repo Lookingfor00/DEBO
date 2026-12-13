@@ -35,6 +35,7 @@ export type JobListViewProps = {
   error: string | null;
   isAuthenticated?: boolean;
   savedIds?: string[];
+  basePath?: string;
 };
 
 /** Stable day label from ISO / YYYY-MM-DD (avoids timezone flapping in tests). */
@@ -58,25 +59,34 @@ export function JobListView({
   error,
   isAuthenticated = false,
   savedIds = [],
+  basePath = "",
 }: JobListViewProps) {
-  const retryHref = jobListQueryString(filters);
+  const retryHref = jobListQueryString(filters, filters.offset, basePath);
   const prevHref =
     filters.offset > 0
       ? jobListQueryString(
           filters,
           Math.max(0, filters.offset - filters.limit),
+          basePath,
         )
       : null;
   const nextHref =
     filters.offset + items.length < total
-      ? jobListQueryString(filters, filters.offset + filters.limit)
+      ? jobListQueryString(filters, filters.offset + filters.limit, basePath)
       : null;
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-12">
       <h1 className="font-heading text-2xl font-medium">Offres d’emploi</h1>
 
-      <JobListFilterTracker className="mt-8">
+      <JobListFilterTracker
+        className="mt-8"
+        action={jobListQueryString(
+          { ...filters, offset: 0 },
+          0,
+          basePath,
+        ).split("?")[0]}
+      >
         <FieldGroup className="grid gap-4 sm:grid-cols-2">
           <Field>
             <FieldLabel htmlFor="q">Titre</FieldLabel>

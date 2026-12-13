@@ -24,6 +24,7 @@ export type JobDetailVm = {
   company: string | null;
   location: string | null;
   publishAt: string | null;
+  addedAt: string | null;
   sourceUrl: string | null;
   descriptionMd: string | null;
   classification: JobDetailClassificationVm | null;
@@ -71,6 +72,7 @@ export function mapJobDetail(dto: PublicJobDto): JobDetailVm {
     company: dto.company,
     location: dto.location,
     publishAt: dto.publish_at,
+    addedAt: dto.added_at ?? null,
     sourceUrl: dto.source_url,
     descriptionMd: dto.description_md,
     classification: mapClassification(dto.classification),

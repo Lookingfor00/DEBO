@@ -28,6 +28,7 @@ export const jobDetailFixture: JobDetailVm = {
   company: "Acme",
   location: "Paris",
   publishAt: "2026-01-01",
+  addedAt: "2026-11-10T12:00:00Z",
   sourceUrl: "https://ex.com/1",
   descriptionMd: "## Mission\n\nBuild things.\n\n<script>alert(1)</script>",
   classification: {

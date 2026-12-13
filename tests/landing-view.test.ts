@@ -112,8 +112,8 @@ describe("LandingView", () => {
     expect(html).toContain('name="message"');
   });
 
-  it("loads enabled plans on the home page without the jobs catalogue", () => {
-    const page = readFileSync(join(root, "app/page.tsx"), "utf8");
+  it("loads enabled plans on the v1 home page without the jobs catalogue", () => {
+    const page = readFileSync(join(root, "app/(v1)/v1/page.tsx"), "utf8");
     expect(page).not.toContain("loadJobListPage");
     expect(page).not.toContain("listJobs");
     expect(page).toContain("listEnabledPlans");

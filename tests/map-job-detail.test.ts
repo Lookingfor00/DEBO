@@ -21,6 +21,7 @@ describe("mapJobDetail", () => {
       company: "Acme",
       location: "Paris",
       publishAt: "2026-01-01",
+      addedAt: null,
       sourceUrl: "https://ex.com/1",
       descriptionMd: "## Mission\nBuild",
       classification: null,

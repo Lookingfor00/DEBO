@@ -45,4 +45,19 @@ describe("SiteHeaderView", () => {
     expect(html).not.toContain("auth0|ada");
     expect(html).not.toContain("/auth/login");
   });
+
+  it("prefixes in-app links when basePath is /v1", () => {
+    const html = renderToStaticMarkup(
+      createElement(SiteHeaderView, {
+        isAuthenticated: false,
+        displayName: null,
+        basePath: "/v1",
+        switchHref: "/",
+        switchLabel: "Nouveau design",
+      }),
+    );
+    expect(html).toContain('href="/v1/jobs"');
+    expect(html).toContain("Nouveau design");
+    expect(html).toContain("/auth/login");
+  });
 });

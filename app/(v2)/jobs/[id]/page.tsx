@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
-import { JobDetailView } from "@/components/jobs/job-detail-view";
+import { V2JobDetailView } from "@/components/v2/v2-job-detail-view";
 import { loadJobDetailPage } from "@/hooks/pages/load-job-detail-page";
 import { getVisitorSession } from "@/lib/auth0";
 
@@ -21,7 +21,7 @@ export default async function JobDetailPage({ params }: PageProps) {
     notFound();
   }
   return (
-    <JobDetailView
+    <V2JobDetailView
       job={state.data}
       isAuthenticated={session.isAuthenticated}
       isSaved={state.isSaved}
